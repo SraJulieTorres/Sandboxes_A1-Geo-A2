@@ -133,6 +133,25 @@ main{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,32px) max(5vw,16px) 4
 .rankup{background:var(--gold);color:#12131a;border-radius:12px;padding:8px 12px;font-weight:700;margin:8px 0}
 canvas.cf{position:fixed;inset:0;pointer-events:none;z-index:30}
 .kinds{display:flex;flex-wrap:wrap;gap:6px}.teks.kr{background:#fff;color:#12131a}.teks.ks{background:rgba(255,255,255,.22);color:#fff;border:1.5px solid rgba(255,255,255,.75)}.board svg{display:block;width:100%;height:auto}.tb{border-collapse:collapse;margin:6px auto;font-size:15px}.tb td{border:1.5px solid var(--line);padding:6px 12px}#vLab .btn[aria-pressed=true],#vForge .btn[aria-pressed=true]{background:var(--brand);color:#fff;border-color:var(--brand)}</style>
+<style>
+#ovc{max-height:92vh;overflow:auto}
+#vCoach h2{margin:0 0 6px}.ch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.ch-tile{background:var(--card);border-radius:14px;padding:12px 14px;line-height:1.25}.ch-tile small{display:block;color:var(--mut);font-size:13px}.ch-tile b{font-size:24px}
+.ch-bar{height:12px;border-radius:8px;background:var(--line);overflow:hidden;margin:6px 0}.ch-bar i{display:block;height:100%;background:var(--brand);border-radius:8px}
+.ch-sec{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:10px 0;border-bottom:1.5px solid var(--line)}
+.ch-pill{font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.ch-pill.m{background:color-mix(in srgb,var(--ok) 18%,var(--bg));color:var(--ok)}.ch-pill.p{background:color-mix(in srgb,var(--brand) 18%,var(--bg));color:var(--ink)}
+.ch-pill.d{background:color-mix(in srgb,var(--pin,#f5a300) 22%,var(--bg));color:var(--ink)}.ch-pill.n{background:var(--card);color:var(--mut)}
+.ch-rec{background:var(--card);border-radius:14px;padding:14px;margin:10px 0;display:grid;grid-template-columns:1fr auto;gap:8px 14px;align-items:center}
+.ch-rec p{margin:4px 0 0;font-size:15px}.ch-rec .tip{color:var(--mut);font-size:14px}
+.ch-ms{display:flex;flex-wrap:wrap;gap:8px}.ch-ms span{border-radius:12px;padding:6px 10px;background:var(--card);font-size:14px}.ch-ms span.off{opacity:.45}
+.ch-line{background:var(--card);border-radius:12px;padding:10px 12px;margin-top:10px;text-align:left;font-size:15px;color:var(--ink)}
+.ch-line .ch-bar{margin:6px 0 4px}
+.ch-mile{border-radius:14px;padding:12px;margin-top:10px;background:linear-gradient(120deg,#f5b400,#ff8a4c);color:#1b1300;font-weight:700;text-align:center}
+.ch-mile small{display:block;font-weight:500}
+.ch-name{display:flex;gap:8px;align-items:center;margin:10px 0}.ch-name input{font:inherit;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;max-width:260px}
+@media print{body *{visibility:hidden}#vCoach,#vCoach *{visibility:visible}#vCoach{position:absolute;left:0;top:0;width:100%;padding:0 20px}#vCoach .noprint{display:none}}
+</style>
 </head>
 <body>
 <header class="top"><div class="in">
@@ -375,6 +394,76 @@ ov.addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)retur
   if(o==='next')openLevel(PS.lvl+1);else if(o==='again')openLevel(PS.lvl);else if(o==='arcgo'){tabSel('arc');arcStart()}else{tabSel('map');drawMap();view('vMap')}});
 $('#rs').onclick=()=>{S={stars:{},xp:0,best:0,forged:0,badges:{},nohint:0,chests:{},labbed:0};save();stats();drawMap()};
 stats();drawMap();forgeInit();
+
+
+(()=>{
+if(typeof LV==='undefined'||typeof S==='undefined')return;
+const N=LV.length,NS=SECT.length,PER=Math.round(N/NS),MAX=3*N,$c=s=>document.querySelector(s);
+S.coach=Object.assign({lv:{},ms:{},name:''},S.coach||{});const C=S.coach;
+const R0=i=>C.lv[i]=C.lv[i]||{t:0,c:0,f:0,m:0,h:0};
+const st=i=>S.stars[i]||0,stars=()=>LV.reduce((a,_,i)=>a+st(i),0),cleared=()=>LV.filter((_,i)=>st(i)).length,perfect=()=>LV.filter((_,i)=>st(i)===3).length;
+const pct=()=>Math.round(stars()/MAX*100),open=i=>i===0||st(i-1)>0;
+const secStars=s=>{let a=0;for(let j=0;j<PER;j++)a+=st(s*PER+j);return a};
+const hintsOf=P=>(P.hints||0)+(P.scanUsed?1:0);
+const isArc=P=>!!(P&&(P.arc||P.mode==='arc'));
+const title=(($c('h1')||{}).textContent||'this game').trim();
+const strip=h=>String(h||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+/* ---- record attempts ---- */
+function flush(){const P=typeof PS!=='undefined'?PS:null;if(!P||P.lvl==null||isArc(P)||P.done||P._ck)return;if(P.miss||hintsOf(P)){const r=R0(P.lvl);r.t++;r.m+=P.miss||0;r.h+=hintsOf(P);P._ck=1;save()}}
+/* ---- level status ---- */
+function status(s){const ss=secStars(s),mx=3*PER;if(ss===mx)return['Mastered','m'];if(ss>=2*PER)return['Proficient','p'];if(ss>0)return['Developing','d'];const any=[...Array(PER).keys()].some(j=>(C.lv[s*PER+j]||{}).t);return any?['Developing','d']:['Not started','n']}
+function overall(){const p=pct();return p===100?'Mastered':p>=80?'Nearly mastered':p>=50?'On track':p>0?'Building skills':'Just getting started'}
+function recs(){const out=[];LV.forEach((L,i)=>{if(!open(i)||st(i)===3)return;const r=C.lv[i]||{t:0,c:0,m:0,h:0},s=st(i);let score,why;
+  if(!s&&r.t){score=100+r.m;why=`You have tried this ${r.t} time${r.t>1?'s':''} without clearing it yet (${r.m} miss${r.m===1?'':'es'}). This is your top priority.`}
+  else if(!s){score=40-i;why='This is your next new level.'}
+  else{const am=r.t?r.m/r.t:0;score=60-s*10+am*8+(r.h?4:0);why=s===1?`You cleared it with ${r.m} miss${r.m===1?'':'es'}${r.h?' and '+r.h+' hint'+(r.h>1?'s':''):''}. Practice until you can solve it on the first try.`:(r.h&&!r.m?'You solved it with no misses. Try it again without a hint for 3 stars.':'Almost there: solve it with no misses and no hints for 3 stars.')}
+  const si=Math.floor(i/PER),h=L.hints&&L.hints[0];out.push({i,score,why,name:strip(L.n),sec:strip(SECT[si][0]).replace(/^Sector \d+ · /,''),skill:strip(SECT[si][1]),tip:strip(h)})});
+  return out.sort((a,b)=>b.score-a.score).slice(0,3)}
+function extras(){const t=[];if((S.best||0)<1000)t.push(['⚡','Build speed in the Arcade',`Your best score is ${(S.best||0).toLocaleString()}. Aim for 1,000 to show you can solve these quickly and accurately.`]);
+  if(!S.forged)t.push(['🔨','Try the Forge','Building your own problems shows you understand the idea, not just the answer.']);
+  if(!(S.badges||{}).lab)t.push(['🔬','Explore the Lab','Change the values and watch what happens. It helps you see why the rules work.']);
+  const hs=Object.values(C.lv).reduce((a,r)=>a+r.h,0),cs=Object.values(C.lv).reduce((a,r)=>a+r.c,0);if(cs>=3&&hs>cs)t.push(['💡','Rely less on hints','You use hints often. Try each problem on your own first, then use one hint only if you are stuck.']);return t}
+/* ---- milestones ---- */
+const MS=[['s1','🌱','First star','Earn your first star',()=>stars()>=1],['q','🚀','25% mastery','Earn a quarter of the stars',()=>stars()>=MAX*.25],['h','⭐','Halfway there','Earn half of the stars',()=>stars()>=MAX*.5],
+  ['tq','🔥','75% mastery','Earn three quarters of the stars',()=>stars()>=MAX*.75],['sec','🏅','First sector mastered','3 stars on every level in a sector',()=>[...Array(NS).keys()].some(s=>secStars(s)===3*PER)],
+  ['all','🗺️','Campaign cleared','Clear every level',()=>cleared()===N],['p5','💎','Five perfect levels','3 stars on 5 levels',()=>perfect()>=5],['x1','✨','1,000 XP','Earn 1,000 XP',()=>(S.xp||0)>=1000],
+  ['a1','⚡','Arcade 1,000','Score 1,000 in one Arcade run',()=>(S.best||0)>=1000],['m','🎓','Full mastery','Earn every star',()=>stars()===MAX]];
+function newMilestones(){const got=MS.filter(m=>!C.ms[m[0]]&&m[4]());got.forEach(m=>C.ms[m[0]]=1);if(got.length)save();return got}
+function fanfare(){try{tone(523,.12);tone(659,.12,.12);tone(784,.12,.24);tone(1047,.35,.36)}catch(e){}}
+/* ---- add progress to the win screen ---- */
+function nextStep(){const r=recs()[0];return r?`<div style="margin-top:6px">🎯 <b>Next:</b> Level ${r.i+1}, ${r.name}. ${r.why}</div>`:'<div style="margin-top:6px">🎯 <b>Next:</b> Every level has 3 stars. Keep your skills sharp in the Arcade.</div>'}
+function addToOverlay(html){const box=$c('#ovc');if(!box)return;const acts=box.querySelector('.acts'),d=document.createElement('div');d.innerHTML=html;if(acts)box.insertBefore(d,acts);else box.appendChild(d)}
+function mileHTML(got){return got.map(m=>`<div class="ch-mile">${m[1]} Milestone: ${m[2]}!<small>${m[3]} · ${stars()} of ${MAX} stars (${pct()}%)</small></div>`).join('')}
+function progHTML(){return`<div class="ch-line">📊 <b>Your progress:</b> ${stars()} of ${MAX} stars (${pct()}%) · ${cleared()} of ${N} levels cleared · ${overall()}<div class="ch-bar"><i style="width:${pct()}%"></i></div>${nextStep()}</div>`}
+const _cw=campWin;campWin=function(...a){const P=PS;if(P&&P.lvl!=null){const r=R0(P.lvl);r.t++;r.c++;r.m+=P.miss||0;r.h+=hintsOf(P);if(!P.miss)r.f++;P._ck=1}
+  const out=_cw.apply(this,a);const got=newMilestones();addToOverlay(mileHTML(got)+progHTML());if(got.length){try{confetti(260)}catch(e){}fanfare()}save();return out};
+if(typeof arcEnd==='function'){const _ae=arcEnd;arcEnd=function(...a){const live=typeof AS!=='undefined'&&AS;const out=_ae.apply(this,a);if(live){const got=newMilestones();addToOverlay(mileHTML(got)+`<div class="ch-line">⚡ <b>Best Arcade score:</b> ${(S.best||0).toLocaleString()}${(S.best||0)<1000?' · Goal: 1,000':' · Goal reached!'}<br>📊 ${stars()} of ${MAX} campaign stars (${pct()}%)</div>`);if(got.length){try{confetti(260)}catch(e){}fanfare()}}return out}}
+if(typeof openLevel==='function'){const _ol=openLevel;openLevel=function(...a){flush();hideCoach();return _ol.apply(this,a)}}
+addEventListener('pagehide',flush);
+/* ---- Progress tab ---- */
+const nav=$c('nav.tabs'),lab=$c('#vLab');if(!nav||!lab)return;
+const tab=document.createElement('button');tab.className='tab';tab.setAttribute('role','tab');tab.setAttribute('aria-selected','false');tab.textContent='Progress';nav.appendChild(tab);
+const sec=document.createElement('section');sec.id='vCoach';sec.hidden=true;lab.parentNode.insertBefore(sec,lab.nextSibling);
+function hideCoach(){sec.hidden=true;tab.setAttribute('aria-selected','false')}
+nav.querySelectorAll('.tab').forEach(t=>{if(t!==tab)t.addEventListener('click',hideCoach)});const bk=$c('#back');if(bk)bk.addEventListener('click',hideCoach);
+tab.addEventListener('click',()=>{flush();if(typeof AS!=='undefined'&&AS&&typeof arcEnd==='function'){arcEnd()}const ov=$c('#ov');if(ov)ov.hidden=true;
+  nav.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t===tab));sec.parentNode.querySelectorAll(':scope > section[id^="v"]').forEach(s=>s.hidden=s!==sec);document.querySelectorAll('section[id^="v"]').forEach(s=>{if(s!==sec)s.hidden=true});sec.hidden=false;render();window.scrollTo({top:0})});
+function render(){const p=pct(),rs=recs(),ex=extras(),stds=(($c('.kinds')||{}).textContent||'').replace(/\s+/g,' ').trim(),
+  tries=Object.values(C.lv).reduce((a,r)=>a+r.c,0),first=Object.values(C.lv).reduce((a,r)=>a+r.f,0),acc=tries?Math.round(first/tries*100)+'%':'—',rank=typeof rankOf==='function'?rankOf(stars()):'',d=new Date().toLocaleDateString();
+  sec.innerHTML=`<h2>📊 My progress report</h2><p style="margin:0;color:var(--mut)">${title}${stds?' · '+stds:''} · ${d}</p>
+  <div class="ch-name noprint"><label for="chn">Your name</label><input id="chn" value="${(C.name||'').replace(/"/g,'&quot;')}" placeholder="Type your name for the report"></div>${C.name?`<p style="margin:6px 0"><b>Student:</b> ${C.name.replace(/</g,'&lt;')}</p>`:''}
+  <div class="ch-tile" style="margin-top:12px"><small>Overall mastery</small><b>${p}%</b> · ${overall()}<div class="ch-bar"><i style="width:${p}%"></i></div></div>
+  <div class="ch-grid"><div class="ch-tile"><small>Stars</small><b>${stars()} / ${MAX}</b></div><div class="ch-tile"><small>Levels cleared</small><b>${cleared()} / ${N}</b></div><div class="ch-tile"><small>Perfect levels (3★)</small><b>${perfect()}</b></div>
+  <div class="ch-tile"><small>First-try accuracy</small><b>${acc}</b></div><div class="ch-tile"><small>XP${rank?' · '+rank:''}</small><b>${(S.xp||0).toLocaleString()}</b></div><div class="ch-tile"><small>Best Arcade score</small><b>${(S.best||0).toLocaleString()}</b></div></div>
+  <h2 style="margin-top:18px">Skills by sector</h2>${SECT.map((x,s)=>{const[t,c]=status(s),ss=secStars(s);return`<div class="ch-sec"><div><b>${strip(x[0])}</b><div style="color:var(--mut);font-size:14px">${strip(x[1])}</div></div><div><div class="ch-bar"><i style="width:${Math.round(ss/(3*PER)*100)}%"></i></div><small>★ ${ss} / ${3*PER}</small></div><span class="ch-pill ${c}">${t}</span></div>`}).join('')}
+  <h2 style="margin-top:18px">🎯 What to practice next</h2>${rs.length?rs.map(r=>`<div class="ch-rec"><div><b>Level ${r.i+1}: ${r.name}</b> <span style="color:var(--mut)">· ${r.sec}</span><p>${r.why}</p><p class="tip"><b>Skill:</b> ${r.skill}${r.tip?' · <b>Tip:</b> '+r.tip:''}</p></div><button class="btn go noprint" data-ch="${r.i}">Practice</button></div>`).join(''):'<div class="ch-rec"><div><b>Every level has 3 stars!</b><p>You have mastered this campaign. Keep your skills fresh in the Arcade.</p></div></div>'}
+  ${ex.map(([i,t,x])=>`<div class="ch-rec"><div><b>${i} ${t}</b><p>${x}</p></div></div>`).join('')}
+  <h2 style="margin-top:18px">🏆 Milestones</h2><div class="ch-ms">${MS.map(m=>`<span class="${C.ms[m[0]]||m[4]()?'':'off'}" title="${m[3]}">${m[1]} ${m[2]}</span>`).join('')}</div>
+  <div class="acts noprint" style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="chp">🖨️ Print or save as PDF</button></div>`;
+  newMilestones();
+  sec.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{hideCoach();const m=nav.querySelector('.tab');if(m)m.setAttribute('aria-selected','true');openLevel(+b.dataset.ch)});
+  const ni=sec.querySelector('#chn');ni.onchange=()=>{C.name=ni.value.trim().slice(0,60);save();render()};sec.querySelector('#chp').onclick=()=>print()}
+})();
 
 }
 </script>
