@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A.3H - Double Shade: Systems of Linear Inequalities</title>
+<meta name="claude:search" content="A.3H - Double Shade is an Algebra I game about graphing the solution set of systems of two linear inequalities in two variables on the coordinate plane. It has a 12-level campaign with test points, boundaries, regions and real constraints, a 90-second arcade, a Forge where students choose boundaries and shading for a system, and a Lab that tests any point.">
+<meta name="description" content="A.3H - Double Shade is an Algebra I game about graphing the solution set of systems of two linear inequalities in two variables on the coordinate plane. It has a 12-level campaign with test points, boundaries, regions and real constraints, a 90-second arcade, a Forge where students choose boundaries and shading for a system, and a Lab that tests any point.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#12131a;--mut:#575c70;--line:#dcdfe9;--grid:#eceef4;--axis:#878ca0;--brand:#7048e8;--l1:#e8336a;--l2:#6a3fd6;--pin:#f5a300;--card:#f2f7fa;--ok:#0b8a5a;--bad:#cf2f26;--gold:#f5b400}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e1116;--ink:#eef0f7;--mut:#a5aabf;--line:#2b303f;--grid:#1a1e29;--axis:#5f6579;--brand:#b197fc;--l1:#ff6f93;--l2:#a98bff;--pin:#ffc24a;--card:#151b24;--ok:#3fd69b;--bad:#ff8077}}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.top{background:var(--brand);color:#fff;padding:clamp(20px,3vw,32px) max(5vw,16px) 0}
+.in{max-width:1240px;margin:0 auto}
+.hd{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;justify-content:space-between}
+.top h1{font-size:clamp(34px,6vw,52px);font-weight:800;letter-spacing:-.02em}
+.top h1 .x{display:inline-block;transform:rotate(45deg);font-size:.8em;margin:0 4px}
+.teks{display:inline-block;background:rgba(255,255,255,.2);border-radius:999px;padding:2px 10px;font-size:14px;font-weight:700;margin-bottom:6px}
+.sub{opacity:.92;margin-top:8px;max-width:62ch}
+.stats{display:flex;flex-wrap:wrap;gap:8px}
+.st{background:rgba(0,0,0,.2);border-radius:12px;padding:8px 14px;line-height:1.2}
+.st small{display:block;opacity:.8;font-size:13px}.st b{font-size:20px;white-space:nowrap}
+.snd{background:rgba(255,255,255,.16);border:0;color:#fff;border-radius:12px;padding:0 14px;min-height:48px}
+.tabs{display:flex;gap:6px;margin-top:20px;overflow-x:auto}
+.tab{flex:none;border:0;background:rgba(255,255,255,.16);color:#fff;padding:12px 20px;border-radius:12px 12px 0 0;min-height:48px;font-weight:500}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink);font-weight:700}
+main{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,32px) max(5vw,16px) 48px}
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:24px}
+.how div{background:var(--card);border-radius:14px;padding:12px 14px;font-size:15px}
+.how b{display:block;font-size:16px}
+@media(max-width:760px){.how{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sec{margin-bottom:22px}.sec h2{font-size:22px}.sec p{margin:2px 0 10px;color:var(--mut)}
+.lvls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:620px){.lvls{grid-template-columns:minmax(0,1fr)}}
+.lv{text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:16px;padding:12px 14px;min-height:92px;display:grid;align-content:space-between}
+.lv:hover:not(:disabled){border-color:var(--brand)}
+.lv .n{font-size:13px;color:var(--mut)}.lv .t{font-weight:700;font-size:17px}
+.lv .s{color:var(--gold);font-size:18px;letter-spacing:2px}.lv .s i{color:var(--line);font-style:normal}
+.lv:disabled{opacity:.5;cursor:default;background:var(--card)}
+.tn{border-top:1px solid var(--line);margin-top:28px;padding-top:12px;color:var(--mut);font-size:15px;max-width:84ch}
+.tn summary{cursor:pointer;font-weight:700;color:var(--ink);min-height:44px;display:flex;align-items:center}
+.lnk{background:none;border:0;color:var(--brand);text-decoration:underline;padding:8px 0;min-height:44px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:16px}
+.bk{border:1.5px solid var(--line);background:var(--bg);border-radius:12px;min-height:44px;padding:0 14px}
+.bar h2{font-size:clamp(22px,3vw,30px)}.bar .tag{color:var(--mut);font-size:15px}
+.arcbar{display:none;gap:8px;margin-left:auto}.arcbar.on{display:flex}.arcbar .st{background:var(--card);color:var(--ink)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start}
+@media(max-width:820px){.duo{grid-template-columns:minmax(0,1fr)}}
+.board{border:1.5px solid var(--line);border-radius:18px;padding:6px;background:var(--bg);max-width:540px;width:100%}
+.board svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.board svg [data-h]{cursor:grab}
+.cover{display:grid;place-items:center;aspect-ratio:1;background:var(--card);border-radius:14px;color:var(--mut);text-align:center;padding:20px}
+.side{display:grid;gap:12px}
+.tip{background:var(--card);border-radius:14px;padding:12px 16px}
+.tip.ctx{border-left:5px solid var(--brand);font-size:17px}
+.sys{border:2px solid var(--line);border-radius:16px;padding:12px 16px;font-size:20px;font-weight:700;display:grid;gap:4px}
+.sys .e1{color:var(--l1)}.sys .e2{color:var(--l2)}
+.sys small{font-size:14px;color:var(--mut);font-weight:400}
+.cards{display:grid;gap:8px}
+.cards button{text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 14px;min-height:48px;font-size:17px}
+.cards button[aria-pressed=true]{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 10%,var(--bg))}
+.kind{display:flex;flex-wrap:wrap;gap:8px}
+.kind button{flex:1 1 150px;border:2px solid var(--line);background:var(--bg);border-radius:12px;min-height:48px;padding:0 12px}
+.kind button[aria-pressed=true]{border-color:var(--brand);background:var(--brand);color:#fff;font-weight:700}
+.ans{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:20px;font-weight:700}
+.ans input{width:5.2em;min-height:48px;border:2px solid var(--line);border-radius:12px;background:var(--bg);text-align:center;font-size:20px;font-weight:700}
+.ans label{font-size:15px;font-weight:500;color:var(--mut)}
+.pad{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--card);border-radius:14px;padding:10px 12px}
+.pad label{font-weight:700}
+.pad select{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);padding:0 8px}
+.pad button{min-height:44px;min-width:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-size:18px;font-weight:700}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.btn{min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:0 18px;font-weight:500}
+.btn.go{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700;padding:0 26px}
+.btn:disabled{opacity:.45;cursor:default}
+.fb{border-radius:14px;padding:12px 16px;display:none}
+.fb.show{display:block}
+.fb.ok{background:color-mix(in srgb,var(--ok) 14%,var(--bg));border-left:5px solid var(--ok)}
+.fb.no{background:color-mix(in srgb,var(--bad) 12%,var(--bg));border-left:5px solid var(--bad)}
+.fb.hint{background:var(--card);border-left:5px solid var(--pin)}
+.fb ul{margin:6px 0 0;padding-left:20px}
+.chk{font-size:15px;color:var(--mut)}.chk b{color:var(--ink)}
+.spec{background:var(--card);border-radius:14px;padding:14px 16px;font-size:18px}
+.spec b{color:var(--brand)}
+.ov{position:fixed;inset:0;background:rgba(10,10,25,.55);display:grid;place-items:center;padding:16px;z-index:9}
+.ovc{background:var(--bg);border-radius:22px;padding:26px;max-width:460px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.ovc h2{font-size:32px;margin-bottom:6px}
+.big{font-size:46px;letter-spacing:6px;color:var(--gold)}.big i{color:var(--line);font-style:normal}
+.ovc p{color:var(--mut);margin:8px 0}
+.ovc .sum{background:var(--card);border-radius:12px;padding:10px;text-align:left;font-size:15px;color:var(--ink)}
+.ovc .acts{justify-content:center;margin-top:16px}
+:root{--sub:var(--mut);--warn:#f59f00}
+
+.fr{display:inline-flex;flex-direction:column;align-items:center;gap:4px}.fr input{width:4.2em;min-height:42px}.fr .ln{width:100%;height:3px;border-radius:2px;background:var(--ink)}
+.ff{display:inline-flex;align-items:center;gap:6px;vertical-align:middle}.ff>input,.ff .fr input{width:3.6em;min-height:44px;border:2px solid var(--line);border-radius:12px;background:var(--bg);text-align:center;font-size:19px;font-weight:700}.ff .ffb{min-height:36px;min-width:40px;border-radius:9px;border:1.5px solid var(--line);background:var(--bg);font-size:13px;font-weight:700;padding:0 6px}
+.unit{font-size:18px;color:var(--mut);font-weight:500}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.step{display:flex;align-items:center;gap:6px;background:var(--card);border-radius:12px;padding:6px 10px}
+.step label{font-weight:700;font-size:15px}
+.step button{min-width:44px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-size:20px;font-weight:700}
+.step span{min-width:2.4em;text-align:center;font-weight:800;font-size:18px}
+.step select{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-size:18px;padding:0 8px}
+.step input[type=range]{width:160px}
+.read{background:var(--card);border-radius:14px;padding:10px 14px;margin-top:10px;font-size:16px}
+.q{font-size:19px}
+.cards button{font-size:19px}
+.xpb{margin-top:8px;max-width:340px}.xpb .tr{height:10px;border-radius:99px;background:rgba(0,0,0,.25);overflow:hidden}.xpb .fl{height:100%;background:var(--gold);border-radius:99px;transition:width .6s}
+.xpb small{display:block;font-size:13px;opacity:.9;margin-top:3px}
+.shelf{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.bdg{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:14px;padding:6px 12px 6px 8px;font-size:14px;line-height:1.2;max-width:220px}
+.bdg i{font-style:normal;font-size:24px}.bdg b{display:block;font-size:14px}.bdg span{color:var(--mut);font-size:12px}
+.bdg.off{opacity:.45;filter:grayscale(1)}.bdg.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--bg))}
+.shelfh{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}.shelfh h2{font-size:22px}.shelfh span{color:var(--mut)}
+.sec h2 .prog{font-size:15px;font-weight:500;color:var(--mut);margin-left:8px}
+.lv.boss{border-color:color-mix(in srgb,var(--gold) 60%,var(--line))}.lv .n .bt{color:var(--gold);font-weight:700}
+.toasts{position:fixed;right:16px;bottom:16px;display:grid;gap:8px;z-index:20;pointer-events:none}
+.toast{background:var(--ink);color:var(--bg);border-radius:16px;padding:10px 16px;display:flex;gap:10px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:tin .4s ease-out}
+.toast i{font-style:normal;font-size:28px}.toast small{display:block;opacity:.8}
+@keyframes tin{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.shake{animation:shk .4s}@keyframes shk{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.pop{position:fixed;font-weight:800;font-size:28px;color:var(--gold);pointer-events:none;z-index:15;text-shadow:0 2px 0 rgba(0,0,0,.3);animation:pup 1s ease-out forwards}
+@keyframes pup{to{transform:translateY(-60px);opacity:0}}
+.arcbar .st.hot b{color:var(--bad)}.arcbar .st.hurry{animation:pls .5s infinite alternate}@keyframes pls{to{background:color-mix(in srgb,var(--bad) 30%,var(--card))}}
+.cd{font-size:120px;font-weight:800;color:#fff;animation:cdz .9s ease-out}@keyframes cdz{from{transform:scale(1.8);opacity:0}to{transform:scale(1);opacity:1}}
+.rankup{background:var(--gold);color:#12131a;border-radius:12px;padding:8px 12px;font-weight:700;margin:8px 0}
+canvas.cf{position:fixed;inset:0;pointer-events:none;z-index:30}
+.kinds{display:flex;flex-wrap:wrap;gap:6px}.teks.kr{background:#fff;color:#12131a}.teks.ks{background:rgba(255,255,255,.22);color:#fff;border:1.5px solid rgba(255,255,255,.75)}.board svg{display:block;width:100%;height:auto}.tb{border-collapse:collapse;margin:6px auto;font-size:14px}.tb td{border:1.5px solid var(--line);padding:5px 10px}</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a href="index.html" style="display:inline-block;color:#fff;opacity:.9;text-decoration:none;font-weight:500;margin-bottom:10px;padding:6px 0;min-height:32px">← All games</a>
+  <div class="hd">
+    <div><div class="kinds"><span class="teks ks">Supporting · A.3H</span></div><h1>Double Shade</h1><div class="sub">Two inequalities, one overlap. Graph each boundary, shade the right side and find the points that satisfy both.</div></div>
+    <div class="stats"><div class="st"><small>Rank</small><b id="rank">Double Shade Rookie</b></div><div class="st"><small>Stars</small><b id="stars">0 / 36</b></div><div class="st"><small>XP</small><b id="xp">0</b></div><button class="snd" id="snd" aria-pressed="true">Sound on</button></div>
+  </div>
+  <div class="xpb" aria-live="polite"><div class="tr"><div class="fl" id="xpfill" style="width:0"></div></div><small id="xpnext"></small></div>
+  <nav class="tabs" role="tablist"><button class="tab" role="tab" data-v="map" aria-selected="true">Campaign</button><button class="tab" role="tab" data-v="arc" aria-selected="false">Arcade</button><button class="tab" role="tab" data-v="forge" aria-selected="false">Forge</button><button class="tab" role="tab" data-v="lab" aria-selected="false">Lab</button></nav>
+</div></header>
+
+<main>
+<section id="vMap">
+  <div class="how"><div><b>Boundary</b>Dashed for < or >, solid for ≤ or ≥.</div><div><b>Side</b>Test a point such as (0, 0).</div><div><b>Overlap</b>The solution is where both shadings meet.</div><div><b>Stars</b>Clear the level, no wrong answers, no hints.</div></div>
+  <div class="shelfh"><h2>Badges</h2><span id="bcount"></span></div>
+  <div class="shelf" id="shelf"></div>
+  <div id="map"></div>
+  <details class="tn"><summary>For teachers</summary><ul><li><b>STAAR designation: A.3H is a supporting standard.</b></li><li>Supporting standard A.3H: graph the solution set of systems of two linear inequalities in two variables on the coordinate plane.</li><li>Sector 1 tests points in a system. Sector 2 chooses dashed or solid boundaries and the side to shade, and counts solutions. Sector 3 finds a point in the overlap, rejects a point on a dashed boundary, recognizes a system with no solution and names a graphed system. Sector 4 applies systems to a ticket budget and a garden plan.</li><li>Each inequality is shaded in its own color so the overlap is darker; tested points turn green or red when solved. Feedback catches using solid lines for strict inequalities, shading the wrong side and checking only one inequality.</li><li>Arcade gives fast is-it-a-solution calls. Forge has students choose the boundary style and shading for both inequalities. Lab moves a test point and checks both inequalities.</li>
+    <li>Four ways to practice: <b>Campaign</b> (12 levels in 4 sectors, up to 3 stars each), <b>Arcade</b> (90 seconds of timed practice), <b>Forge</b> (build something that meets an order; many answers work) and <b>Lab</b> (free exploration).</li>
+    <li>Rewards: badges for milestones, a +100 XP bonus for clearing every level in a sector, the last level of each sector is a boss level worth double XP, and celebrations on rank-ups. Stars: 1 for clearing a level, 1 for no wrong answers, 1 for no hints. Levels unlock in order. Add <b>#unlock</b> to the end of the link to open every level for a demo. Progress is saved only in each student's own browser.</li>
+  </ul><button class="lnk" id="rs">Reset my progress</button></details>
+</section>
+
+<section id="vPlay" hidden>
+  <div class="bar"><button class="bk" id="back">← Map</button><div><div class="tag" id="ptag"></div><h2 id="pname"></h2></div>
+    <div class="arcbar" id="arcbar"><div class="st"><small>Time</small><b id="atime">90</b></div><div class="st"><small>Score</small><b id="ascore">0</b></div><div class="st"><small>Streak</small><b id="astreak">×1</b></div></div></div>
+  <div class="duo">
+    <div><div class="board" style="padding:10px"><svg id="pb" viewBox="0 0 440 300" role="img" aria-label="System of inequalities"></svg></div>
+<div class="read" id="prd" aria-live="polite"></div></div>
+    <div class="side">
+      <div class="tip ctx" id="ptip"></div>
+      <div class="cards" id="pcards" hidden role="group" aria-label="Choose an answer"></div>
+      <div class="ans" id="pans"><input id="av" inputmode="decimal" autocomplete="off" aria-label="Your answer"><span class="fr" id="afr" hidden><input id="avn" inputmode="numeric" autocomplete="off" aria-label="Numerator (top)"><span class="ln"></span><input id="avd" inputmode="numeric" autocomplete="off" aria-label="Denominator (bottom)"></span><span class="unit" id="aunit"></span><button class="btn" id="afb" type="button" hidden>Type a fraction</button></div>
+      <div class="acts"><button class="btn go" id="lock">Check</button><button class="btn" id="hint">Hint</button></div>
+      <div class="fb" id="pfb" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section id="vForge" hidden>
+  <div class="bar"><div><div class="tag">Forge · built: <b id="fcount">0</b></div><h2>Shade the system</h2></div></div>
+  <div class="duo">
+  <div><div class="board" style="padding:10px"><svg id="fb" viewBox="0 0 440 300" role="img" aria-label="Forge shading"></svg></div>
+  <div class="ctrl" id="fctl"></div></div>
+  <div class="side">
+    <div class="spec" id="fspec"></div>
+    <div class="acts"><button class="btn go" id="fsub">Shade it</button><button class="btn" id="fnew">New system</button></div>
+    <div class="fb" id="ffb" aria-live="polite"></div>
+  </div>
+</div>
+</section>
+
+<section id="vLab" hidden>
+  <div class="bar"><div><div class="tag">Lab · free exploration</div><h2>Test point lab</h2></div></div>
+  <div class="duo">
+  <div><div class="board" style="padding:10px"><svg id="lb" viewBox="0 0 440 300" role="img" aria-label="Lab test point"></svg></div>
+  <div class="ctrl" id="lctl"></div></div>
+  <div class="side">
+    <table class="tb" id="ltab"></table>
+    <div class="tip">Graph each inequality: a <b>dashed</b> boundary for &lt; or &gt;, a <b>solid</b> one for ≤ or ≥, and shade the side that works (test a point like (0, 0)). The solution of the system is where the shadings <b>overlap</b>: points that make <b>both</b> true.</div>
+  </div>
+</div>
+</section>
+</main>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="ov" id="ov" hidden><div class="ovc" id="ovc" role="dialog" aria-modal="true"></div></div>
+<script>
+{
+const KEY='doubleshade-v1',RANKS=[[0,'Double Shade Rookie'],[6,'Double Shade Apprentice'],[14,'Double Shade Pro'],[24,'Double Shade Expert'],[32,'Double Shade Master'],[36,'Double Shade Legend']],WIN='Shaded!',ARC_RULES='Is it a solution?',ARC_NAME='Shade';
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)];
+const near=(a,b,t=1e-6)=>Math.abs(a-b)<=t,cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+const fmt=(n,d=3)=>{n=+(+n).toFixed(d);return (n<0?'−':'')+Math.abs(n).toLocaleString('en-US',{maximumFractionDigits:d})};
+const num=v=>{v=(v||'').trim().replace(/[−–]/g,'-').replace(/,/g,'').replace(/\s*(°|degrees?|feet|ft|inches|in\.?|meters|m|units?)$/i,'');if(/^-?(\d+\.?\d*|\.\d+)$/.test(v))return+v;const m=v.match(/^(-?\d+)\s*\/\s*(-?\d+)$/);return m&&+m[2]!==0?+m[1]/+m[2]:NaN};
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1};
+function frac(v){v=+v;if(!isFinite(v))return String(v);if(Math.abs(v-Math.round(v))<1e-9)return fmt(Math.round(v));for(let d=2;d<=60;d++){const n=v*d;if(Math.abs(n-Math.round(n))<1e-7)return(v<0?'−':'')+Math.abs(Math.round(n))+'/'+d}return fmt(v,3)}
+function fracField(id,label){return`<span class="ff" id="${id}"><input class="ffw" inputmode="decimal" autocomplete="off" aria-label="${label}"><span class="fr" hidden><input class="ffn" inputmode="numeric" autocomplete="off" aria-label="${label} numerator"><span class="ln"></span><input class="ffd" inputmode="numeric" autocomplete="off" aria-label="${label} denominator"></span><button type="button" class="ffb" title="Switch between a fraction and a decimal" aria-label="Enter as a fraction">a/b</button></span>`}
+function ffVal(id){const r=document.getElementById(id);if(!r.querySelector('.fr').hidden){const n=num(r.querySelector('.ffn').value),d=num(r.querySelector('.ffd').value);return d===0?NaN:n/d}return num(r.querySelector('.ffw').value)}
+function ffClear(id){const r=document.getElementById(id);r.querySelectorAll('input').forEach(i=>i.value='');r.querySelector('.fr').hidden=true;r.querySelector('.ffw').hidden=false;r.querySelector('.ffb').textContent='a/b'}
+document.addEventListener('click',e=>{const b=e.target.closest('.ffb');if(!b)return;const r=b.parentNode,fr=r.querySelector('.fr'),on=fr.hidden;fr.hidden=!on;r.querySelector('.ffw').hidden=on;b.textContent=on?'0.5':'a/b';b.setAttribute('aria-label',on?'Enter as a decimal':'Enter as a fraction');if(on)r.querySelector('.ffn').focus()});
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+
+
+const SECT=[['Sector 1 · Test a point','It must satisfy both.'],['Sector 2 · Boundaries and sides','Dashed or solid? Above or below?'],['Sector 3 · Read the region','Which points land in the overlap?'],['Sector 4 · Real constraints','Budgets and limits.']];
+const Tt=(x,y,t,c,a,sz)=>`<text x="${x}" y="${y}" text-anchor="${a||'middle'}" font-size="${sz||12}" font-weight="800" style="fill:var(${c||'--ink'});paint-order:stroke;stroke:var(--bg);stroke-width:3px">${t}</text>`;
+let LO=-9,HI=9;const X=x=>220+(x-(LO+HI)/2)*400/(HI-LO),Y=y=>150-(y-(LO+HI)/2)*270/(HI-LO);
+function grid(){let g=`<clipPath id="cp"><rect x="${X(LO)}" y="${Y(HI)}" width="${X(HI)-X(LO)}" height="${Y(LO)-Y(HI)}"/></clipPath>`;const st=(HI-LO)>20?5:(HI-LO)>12?2:1;for(let i=Math.ceil(LO);i<=HI;i++){g+=`<line x1="${X(i)}" y1="${Y(LO)}" x2="${X(i)}" y2="${Y(HI)}" style="stroke:var(--line)"/><line x1="${X(LO)}" y1="${Y(i)}" x2="${X(HI)}" y2="${Y(i)}" style="stroke:var(--line)"/>`;if(i&&i%st===0)g+=Tt(X(i),Y(Math.max(LO,0))+14,i,'--sub','middle',10)+Tt(X(Math.max(LO,0))-5,Y(i)+4,i,'--sub','end',10)}
+  return g+`<line x1="${X(LO)}" y1="${Y(0)}" x2="${X(HI)}" y2="${Y(0)}" style="stroke:var(--ink)" stroke-width="2"/><line x1="${X(0)}" y1="${Y(LO)}" x2="${X(0)}" y2="${Y(HI)}" style="stroke:var(--ink)" stroke-width="2"/>`}
+/* inequality: {m,b,s:'>'|'<'|'>='|'<=',v:x for vertical} */
+function half(q,c){const big=60,a=q.s[0]==='>';let pts;if(q.v!=null){const x=q.v;pts=a?[[x,-big],[big,-big],[big,big],[x,big]]:[[-big,-big],[x,-big],[x,big],[-big,big]]}else{const f=x=>q.m*x+q.b;pts=a?[[-big,f(-big)],[big,f(big)],[big,big*10],[-big,big*10]]:[[-big,f(-big)],[big,f(big)],[big,-big*10],[-big,-big*10]]}
+  return`<polygon clip-path="url(#cp)" points="${pts.map(([x,y])=>X(x)+','+Y(y)).join(' ')}" style="fill:var(${c})" opacity=".2"/>`}
+function bound(q,c){const dash=q.s.length===1;if(q.v!=null)return`<line clip-path="url(#cp)" x1="${X(q.v)}" y1="${Y(LO)}" x2="${X(q.v)}" y2="${Y(HI)}" style="stroke:var(${c})" stroke-width="3" ${dash?'stroke-dasharray="8 6"':''}/>`;return`<line clip-path="url(#cp)" x1="${X(LO-1)}" y1="${Y(q.m*(LO-1)+q.b)}" x2="${X(HI+1)}" y2="${Y(q.m*(HI+1)+q.b)}" style="stroke:var(${c})" stroke-width="3" ${dash?'stroke-dasharray="8 6"':''}/>`}
+const ok=(q,x,y)=>{const L=q.v!=null?x:y,R=q.v!=null?q.v:q.m*x+q.b;return q.s==='>'?L>R:q.s==='<'?L<R:q.s==='>='?L>=R-1e-9:L<=R+1e-9};
+const SYM={'>':'>','<':'<','>=':'≥','<=':'≤'};
+const txt=q=>q.v!=null?`x ${SYM[q.s]} ${q.v}`:`y ${SYM[q.s]} ${q.m===0?'':q.m===1?'x':q.m===-1?'−x':fmt(q.m)+'x'}${q.b?(q.m?(q.b<0?' − ':' + '):q.b<0?'−':'')+Math.abs(q.b):(q.m?'':'0')}`;
+const pt=(x,y,c,t)=>`<circle cx="${X(x)}" cy="${Y(y)}" r="6" style="fill:var(${c});stroke:var(--bg)" stroke-width="2"/>`+(t?Tt(X(x)+9,Y(y)-9,t,c,'start',12):'');
+function sys(A,B,o){o=o||{};return grid()+(o.shade!==false?half(A,'--l1')+half(B,'--l2'):'')+bound(A,'--l1')+bound(B,'--l2')+Tt(X(LO)+6,Y(HI)+16,txt(A),'--l1','start',13)+Tt(X(LO)+6,Y(HI)+34,txt(B),'--l2','start',13)+(o.pts||[]).map(([x,y])=>pt(x,y,o.done?(ok(A,x,y)&&ok(B,x,y)?'--ok':'--bad'):'--warn',`(${x}, ${y})`)).join('')+(o.msg&&o.done?Tt(220,292,o.msg,'--ok','middle',13):'')}
+let CUR=null;function show(f,read,lo,hi){LO=lo??-9;HI=hi??9;CUR=f;$('#pb').innerHTML=f(false);$('#prd').innerHTML=read||'&nbsp;'}
+const reveal=()=>{if(CUR)$('#pb').innerHTML=CUR(true)};
+const SS=(A,B,pts,msg,shade)=>d=>sys(A,B,{pts,done:d,msg,shade:shade||d});
+const C=(n,q,opts,f,hints,why,fix,lo,hi)=>({n,q,inp:'choice',opts,ok:0,setup:()=>show(f,'',lo,hi),onSolve:reveal,hints,why,fix});
+const Q=(n,q,ans,f,hints,why,fix,lo,hi)=>({n,q,ans,tol:.001,setup:()=>show(f,'',lo,hi),onSolve:reveal,hints,why,fix});
+const A1={m:1,b:-2,s:'>'},B1={m:0,b:3,s:'<'};
+const YN=['Yes: it makes both true','No: it fails at least one'],NY=[YN[1],YN[0]];
+const LV=[
+ C('Test a point','Is <b>(1, 1)</b> a solution of the system <b>y &gt; x − 2</b> and <b>y &lt; 3</b>?',YN,SS(A1,B1,[[1,1]],'1 > −1 ✓ and 1 < 3 ✓'),['Check 1 > 1 − 2.','Check 1 < 3.'],'1 > −1 and 1 < 3, so (1, 1) satisfies both: it is in the overlap.',v=>'Substitute into both inequalities.'),
+ C('Fails one','Is <b>(4, 5)</b> a solution of y &gt; x − 2 and y &lt; 3?',NY,SS(A1,B1,[[4,5]],'5 > 2 ✓ but 5 < 3 ✗'),['Check each inequality.',''],'5 > 2 is true, but 5 < 3 is false, so (4, 5) is not a solution.',v=>'It must make both true.'),
+ C('Dashed or solid?','How is the boundary of <b>y &lt; x + 1</b> drawn?',['Dashed: points on the line are not solutions','Solid: points on the line are solutions','Dotted only on the left','It has no boundary'],d=>sys({m:1,b:1,s:'<'},{m:0,b:-20,s:'>'},{shade:d,done:d,msg:'< : dashed'}),['Does < include equal?',''],'< excludes the boundary, so the line is dashed.',v=>'Solid lines are for ≤ and ≥.'),
+ C('Which side?','For <b>y ≥ −x + 2</b>, which side is shaded?',['Above the solid line','Below the solid line','Above the dashed line','Below the dashed line'],d=>sys({m:-1,b:2,s:'>='},{m:0,b:-20,s:'>'},{shade:d,done:d,pts:[[0,0]],msg:'(0, 0): 0 ≥ 2 ✗, so shade the other side'}),['≥ means solid.','Test (0, 0): is 0 ≥ 2?'],'≥ gives a solid line. (0, 0) fails, so shade the side away from it: above.',v=>v===1?'Test (0, 0): it fails, and it is below the line.':'≥ includes the line: solid.'),
+ Q('Count the solutions','How many of these points are solutions of <b>y ≥ x</b> and <b>y ≤ 2</b>: (0, 0), (1, 2), (2, 1), (3, 3)?',2,SS({m:1,b:0,s:'>='},{m:0,b:2,s:'<='},[[0,0],[1,2],[2,1],[3,3]],'(0, 0) and (1, 2)'),['Test each point in both.','(2, 1): 1 ≥ 2? (3, 3): 3 ≤ 2?'],'(0, 0) and (1, 2) work. (2, 1) fails y ≥ x and (3, 3) fails y ≤ 2.',v=>'Check each point in both inequalities. Points on solid lines count.',-5,5),
+ C('In the overlap','Which point is in the solution region of <b>y &lt; 2x + 1</b> and <b>y ≥ −x</b>?',['(1, 1)','(−2, 3)','(0, −3)','(−1, 0)'],SS({m:2,b:1,s:'<'},{m:-1,b:0,s:'>='},[[1,1],[-2,3],[0,-3],[-1,0]],'(1, 1): 1 < 3 ✓, 1 ≥ −1 ✓'),['Test each point in both.',''],'(1, 1): 1 < 3 and 1 ≥ −1. The others fail at least one.',v=>'Substitute into both inequalities.',-6,6),
+ C('On the edge','Is <b>(0, 1)</b> a solution of <b>y &lt; x + 1</b> and <b>y &gt; −3</b>?',NY,SS({m:1,b:1,s:'<'},{m:0,b:-3,s:'>'},[[0,1]],'1 < 1 is false: on a dashed line'),['(0, 1) is on the boundary y = x + 1.','Is 1 < 1?'],'1 < 1 is false. Points on a dashed boundary are not solutions.',v=>'Points on a dashed line are not included.',-6,6),
+ C('No overlap','How many solutions does <b>y &gt; x + 2</b> and <b>y &lt; x − 1</b> have?',['None: the shaded regions never overlap','Exactly one','Infinitely many','Two'],SS({m:1,b:2,s:'>'},{m:1,b:-1,s:'<'},[],'parallel boundaries, opposite sides'),['The boundaries are parallel.','One shades above the top line, the other below the bottom line.'],'The lines are parallel, and the shadings point away from each other, so they never overlap: no solution.',v=>'Look for where both shadings overlap.'),
+ C('Name the system','Which system matches the graph?',['y > 1 and x ≤ 2','y ≥ 1 and x < 2','y < 1 and x ≤ 2','y > 1 and x ≥ 2'],d=>{const A={m:0,b:1,s:'>'},B={v:2,s:'<='};return grid()+half(A,'--l1')+half(B,'--l2')+bound(A,'--l1')+bound(B,'--l2')+(d?Tt(X(LO)+6,Y(HI)+16,'y > 1 (dashed)','--l1','start',13)+Tt(X(LO)+6,Y(HI)+34,'x ≤ 2 (solid)','--l2','start',13):'')},['The horizontal line is dashed and shaded above.','The vertical line is solid and shaded left.'],'Dashed y = 1 shaded above is y > 1. Solid x = 2 shaded left is x ≤ 2.',v=>'Check each line: dashed or solid, and which side.'),
+ C('Ticket budget','Adult tickets a and child tickets c: <b>a + c ≤ 10</b> and <b>8a + 5c ≤ 60</b>. Can you buy 4 adult and 5 child tickets?',YN,d=>sys({m:-1,b:10,s:'<='},{m:-1.6,b:12,s:'<='},{pts:[[4,5]],done:d,shade:d,msg:'9 ≤ 10 ✓ and 57 ≤ 60 ✓'}),['4 + 5 = 9.','8(4) + 5(5) = 57.'],'9 ≤ 10 and $57 ≤ $60: both constraints hold.',v=>'Check both constraints.',0,14),
+ C('Over budget','Same constraints. Can you buy 6 adult and 4 child tickets?',NY,d=>sys({m:-1,b:10,s:'<='},{m:-1.6,b:12,s:'<='},{pts:[[6,4]],done:d,shade:d,msg:'10 ≤ 10 ✓ but 68 ≤ 60 ✗'}),['6 + 4 = 10, which is allowed.','8(6) + 5(4) = 68.'],'The ticket count works, but $68 is over the $60 budget.',v=>'Check the cost too.',0,14),
+ C('Garden plan','A garden needs length x and width y with <b>x + y ≤ 12</b> and <b>y ≥ 2</b>. Which pair works?',['x = 7, y = 3','x = 10, y = 3','x = 9, y = 1','x = 13, y = 2'],d=>sys({m:-1,b:12,s:'<='},{m:0,b:2,s:'>='},{pts:[[7,3],[10,3],[9,1]],done:d,shade:d,msg:'7 + 3 = 10 ≤ 12, 3 ≥ 2'}),['Test each pair in both.',''],'(7, 3): 10 ≤ 12 and 3 ≥ 2. The others break a constraint.',v=>'Check both constraints.',0,14)];
+
+function arcItem(){const A={m:pick([1,2,-1,.5]),b:R(-3,3),s:pick(['<','>','<=','>='])},B={m:0,b:R(-3,3),s:pick(['<','>','<=','>='])},x=R(-5,5),y=R(-5,5),good=ok(A,x,y)&&ok(B,x,y);return{q:`Is (${x}, ${y}) a solution?`,inp:'choice',opts:good?YN:NY,ok:0,setup:()=>show(SS(A,B,[[x,y]],'')),fix:()=>'Test both inequalities.',quick:good?'Yes':'No'}}
+
+/* ---------- forge ---------- */
+let FG={sel:[{d:0,a:1},{d:0,a:1}],spec:null,done:false};
+function forgeInit(){$('#fctl').addEventListener('click',e=>{const t=e.target.closest('[data-i]');if(!t)return;const i=+t.dataset.i,k=t.dataset.k;FG.sel[i][k]^=1;fDraw()});fNew()}
+function forgeOpen(){fDraw()}
+function fNew(){const A={m:pick([1,2,-1,-2,.5]),b:R(-3,3),s:pick(['<','>','<=','>='])},B=pick([{m:0,b:R(-4,4),s:pick(['<','>','<=','>='])},{v:R(-4,4),s:pick(['<','>','<=','>='])}]);FG.spec={A,B};FG.sel=[{d:0,a:1},{d:0,a:1}];FG.done=false;$('#fspec').innerHTML=`Graph the system <b>${txt(A)}</b> and <b>${txt(B)}</b>: choose dashed or solid and the side to shade for each.`;$('#ffb').className='fb';fDraw()}
+const mk=(q,sel)=>Object.assign({},q,{s:(sel.a?'>':'<')+(sel.d?'':'=')});
+function fDraw(){LO=-9;HI=9;const s=FG.spec,A=mk(s.A,FG.sel[0]),B=mk(s.B,FG.sel[1]);$('#fb').innerHTML=grid()+half(A,'--l1')+half(B,'--l2')+bound(A,'--l1')+bound(B,'--l2');
+  const side=(q,a)=>q.v!=null?(a?'right':'left'):(a?'above':'below');$('#fctl').innerHTML=[s.A,s.B].map((q,i)=>`<div class="step"><label>${txt(q)}</label><button class="btn" data-i="${i}" data-k="d">${FG.sel[i].d?'dashed':'solid'}</button><button class="btn" data-i="${i}" data-k="a">shade ${side(q,FG.sel[i].a)}</button></div>`).join('')}
+$('#fnew').onclick=fNew;
+$('#fsub').onclick=()=>{const s=FG.spec,f=$('#ffb'),chk=(q,sel)=>(sel.d===(q.s.length===1?1:0))&&(sel.a===(q.s[0]==='>'?1:0));const w=[chk(s.A,FG.sel[0]),chk(s.B,FG.sel[1])];if(!w[0]||!w[1]){bad();f.className='fb show no';f.innerHTML=`<b>Not yet.</b> Check ${!w[0]?txt(s.A):txt(s.B)}: dashed for < or >, solid for ≤ or ≥, and test (0, 0) for the side.`;return}good();forged(!FG.done);FG.done=true;f.className='fb show ok';f.innerHTML='<b>Shaded! +40 XP</b> The overlap is the solution.'};
+
+/* ---------- lab ---------- */
+let LP={x:1,y:2};const LA={m:1,b:-1,s:'>='},LBq={m:-.5,b:4,s:'<'};
+function ldraw(){LO=-9;HI=9;$('#lb').innerHTML=sys(LA,LBq,{pts:[[LP.x,LP.y]],done:true});
+  $('#lctl').innerHTML=['x','y'].map(k=>`<div class="step"><label>${k}</label><button data-l="${k}" data-d="-1">−</button><span>${LP[k]}</span><button data-l="${k}" data-d="1">+</button></div>`).join('');
+  const a=ok(LA,LP.x,LP.y),b=ok(LBq,LP.x,LP.y);$('#ltab').innerHTML=`<tbody><tr><td>${txt(LA)}</td><td>${a?'✓ true':'✗ false'}</td></tr><tr><td>${txt(LBq)}</td><td>${b?'✓ true':'✗ false'}</td></tr><tr><td>solution?</td><td><b>${a&&b?'yes':'no'}</b></td></tr></tbody>`}
+function labOpen(){ldraw()}
+$('#vLab').addEventListener('click',e=>{const t=e.target.closest('[data-l]');if(!t)return;LP[t.dataset.l]=cl(LP[t.dataset.l]+ +t.dataset.d,-8,8);ldraw()});
+
+
+/* ---------- save ---------- */
+let S={stars:{},xp:0,best:0,forged:0,badges:{},nohint:0,chests:{},labbed:0};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s)S=Object.assign(S,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const unlockAll=location.hash==='#unlock';
+const tot=()=>Object.values(S.stars).reduce((a,b)=>a+b,0);
+const rankOf=t=>RANKS.filter(r=>t>=r[0]).pop()[1];
+function stats(){const t=tot();$('#rank').textContent=rankOf(t);$('#stars').textContent=t+' / 36';$('#xp').textContent=S.xp;$('#fcount').textContent=S.forged;
+  const i=RANKS.findIndex(r=>r[1]===rankOf(t)),nx=RANKS[i+1],lo=RANKS[i][0];$('#xpfill').style.width=(nx?(t-lo)/(nx[0]-lo)*100:100)+'%';
+  $('#xpnext').textContent=nx?`${nx[0]-t} more star${nx[0]-t>1?'s':''} to ${nx[1]}`:'Top rank reached!';drawShelf()}
+/* ---------- badges ---------- */
+const BADGES=[['first','🎯','First Clear','Clear any level'],['flaw','💎','Flawless','3 stars on a level'],['nopeek','🙈','No Peeking','Clear 5 levels with no hints'],['sector','🏆','Sector Champ','3 stars on every level in a sector'],
+  ['boss','👑','Boss Beater','Clear a boss level'],['camp','🗺️','Campaign Complete','Clear all 12 levels'],['streak','🔥','On Fire','Arcade streak of 5'],['arc','⚡','Arcade 1,000','Score 1,000 in one run'],
+  ['forge','🔨','Forge Master','Build 3 orders in Forge'],['lab','🔬','Explorer','Visit the Lab'],['legend','🌟','Legend','Earn all 36 stars']];
+function drawShelf(){const n=BADGES.filter(b=>S.badges[b[0]]).length;$('#bcount').textContent=`${n} of ${BADGES.length}`;
+  $('#shelf').innerHTML=BADGES.map(([k,i,t,d])=>`<div class="bdg ${S.badges[k]?'on':'off'}" title="${d}"><i aria-hidden="true">${i}</i><div><b>${t}</b><span>${d}</span></div></div>`).join('')}
+function award(k){if(S.badges[k])return;const b=BADGES.find(x=>x[0]===k);S.badges[k]=1;S.xp+=25;save();
+  const t=document.createElement('div');t.className='toast';t.innerHTML=`<i aria-hidden="true">${b[1]}</i><div><b>Badge: ${b[2]}</b><small>${b[3]} · +25 XP</small></div>`;$('#toasts').appendChild(t);
+  tone(523,.12);tone(659,.12,.1);tone(784,.12,.2);tone(1047,.3,.3);setTimeout(()=>t.remove(),4200);stats()}
+function forged(first){if(first){S.forged++;S.xp+=40;save();stats();if(S.forged>=3)award('forge')}confetti(60)}
+/* ---------- effects ---------- */
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function confetti(n=140){if(calm)return;const c=document.createElement('canvas');c.className='cf';c.width=innerWidth;c.height=innerHeight;document.body.appendChild(c);const x=c.getContext('2d');
+  const cols=['#f5b400','#e8336a','#2f6fd6','#0b8a5a','#7a3e9d','#ff8a4c'],P=Array.from({length:n},()=>({x:innerWidth/2+(Math.random()-.5)*200,y:innerHeight*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,r:Math.random()*6+4,c:pick(cols),a:Math.random()*6}));let f=0;
+  (function step(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.a+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});if(++f<110)requestAnimationFrame(step);else c.remove()})()}
+function shake(el){if(calm||!el)return;el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}
+function popAt(el,txt){if(calm||!el)return;const r=el.getBoundingClientRect(),d=document.createElement('div');d.className='pop';d.textContent=txt;d.style.left=(r.left+r.width/2-30)+'px';d.style.top=(r.top-10)+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),1000)}
+
+/* ---------- sound ---------- */
+let snd=true,AC;
+function tone(f,d,dl=0){if(!snd)return;try{AC=AC||new AudioContext();const t=AC.currentTime+dl,o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.13,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}}
+const good=()=>{tone(660,.12);tone(990,.2,.1)},bad=()=>tone(170,.28);
+$('#snd').onclick=()=>{snd=!snd;$('#snd').setAttribute('aria-pressed',snd);$('#snd').textContent='Sound '+(snd?'on':'off')};
+
+/* ---------- play ---------- */
+let PS=null;const pfb=$('#pfb');
+function startPlay(it,extra){PS=Object.assign({miss:0,hints:0,hi:0,done:false,pick:null},extra||{},{it});
+  const inp=it.inp||'num';$('#ptip').innerHTML=`<div class="q">${it.q}</div>`+(it.note?`<div style="margin-top:6px;color:var(--mut);font-size:15px">${it.note}</div>`:'');
+  $('#pans').hidden=inp!=='num';$('#av').value='';$('#avn').value='';$('#avd').value='';$('#aunit').textContent=it.unit||'';fracMode(false);$('#afb').hidden=!it.frac;$('#av').placeholder=it.frac?'2/3 or 0.5':'';
+  const cards=$('#pcards');cards.hidden=inp!=='choice';
+  if(inp==='choice'){PS.order=it.keep?it.opts.map((_,i)=>i):shuffle(it.opts.map((_,i)=>i));cards.innerHTML=PS.order.map(i=>`<button data-i="${i}" aria-pressed="false">${it.opts[i]}</button>`).join('')}
+  $('#hint').hidden=!!PS.arc;pfb.className='fb';
+  if(it.setup)it.setup();
+  if(inp==='num'&&PS.arc)setTimeout(()=>$('#av').focus(),30)}
+$('#pcards').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b||PS.done)return;PS.pick=+b.dataset.i;$$('#pcards button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(PS.arc)$('#lock').click()});
+function judge(it,v){if(it.check)return it.check(v);
+  if((it.inp||'num')==='choice')return v===it.ok?null:(it.fix?it.fix(v):'Not that one. Look again.');
+  return near(v,it.ans,it.tol||1e-6)?null:(it.fix?it.fix(v):'Not yet. Check your work.')}
+$('#lock').onclick=()=>{const P=PS;if(!P||P.done)return;const it=P.it,inp=it.inp||'num';let v,msg=null;
+  if(inp==='num'){if(!$('#afr').hidden){const n=num($('#avn').value),d=num($('#avd').value);v=n/d;if(isNaN(n)||isNaN(d)||d===0)msg='Type a number.'}else{v=num($('#av').value);if(isNaN(v))msg='Type a number.'}}
+  else if(inp==='choice'){v=P.pick;if(v==null)msg='Choose an answer first.'}
+  if(!msg)msg=judge(it,v);
+  if(msg){if(msg!=='Type a number.'&&msg!=='Choose an answer first.'){P.miss++;bad();shake($('#vPlay .duo'));if(P.arc)arcMiss()}pfb.className='fb show no';pfb.innerHTML='<b>Not yet.</b> '+msg;return}
+  P.done=true;good();if(it.onSolve)it.onSolve();P.arc?arcWin():campWin()};
+['#av','#avn','#avd'].forEach(s=>$(s).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#lock').click()}}));
+function fracMode(on){$('#afr').hidden=!on;$('#av').hidden=on;$('#afb').textContent=on?'Type a decimal':'Type a fraction';if(on)setTimeout(()=>$('#avn').focus(),20)}
+$('#afb').onclick=()=>fracMode($('#afr').hidden);
+$('#hint').onclick=()=>{const it=PS.it,h=it.hints||['Read the problem again and use the board.'];const i=Math.min(PS.hi,h.length-1);PS.hi++;PS.hints++;if(it.onHint)it.onHint(i);pfb.className='fb show hint';pfb.innerHTML=`<b>Hint ${i+1}:</b> ${h[i]}`};
+
+/* ---------- campaign ---------- */
+function drawMap(){$('#map').innerHTML=SECT.map(([t,d],si)=>{const ss=[0,1,2].reduce((a,j)=>a+(S.stars[si*3+j]||0),0);return`<div class="sec"><h2>${t}<span class="prog">★ ${ss}/9 ${S.chests[si]?'· 🎁 bonus claimed':'· 🎁 clear all 3 for +100 XP'}</span></h2><p>${d}</p><div class="lvls">${LV.slice(si*3,si*3+3).map((L0,j)=>{const i=si*3+j,st=S.stars[i]||0,open=unlockAll||i===0||(S.stars[i-1]||0)>0;
+  return`<button class="lv${j===2?' boss':''}" data-i="${i}" ${open?'':'disabled'}><span class="n">Level ${i+1}${j===2?' · <span class="bt">👑 Boss</span>':''}${open?'':' · 🔒'}</span><span class="t">${L0.n}</span><span class="s">${'★'.repeat(st)}<i>${'★'.repeat(3-st)}</i></span></button>`}).join('')}</div></div>`}).join('')}
+$('#map').addEventListener('click',e=>{const b=e.target.closest('.lv');if(b&&!b.disabled)openLevel(+b.dataset.i)});
+function openLevel(i){const L0=LV[i];view('vPlay');$('#back').textContent='← Map';$('#arcbar').classList.remove('on');$('#ptag').textContent=`Level ${i+1} · ${SECT[Math.floor(i/3)][0]}`;$('#pname').textContent=L0.n;startPlay(L0,{lvl:i})}
+function campWin(){const i=PS.lvl,boss=i%3===2,st=1+(PS.miss===0)+(PS.hints===0),old=S.stars[i]||0,r0=rankOf(tot());let gain=Math.max(0,st-old)*50*(boss?2:1);S.stars[i]=Math.max(old,st);
+  const si=Math.floor(i/3);let chest='';if(!S.chests[si]&&[0,1,2].every(j=>S.stars[si*3+j])){S.chests[si]=1;gain+=100;chest=`<div class="rankup">🎁 Sector cleared! +100 XP bonus</div>`}
+  S.xp+=gain;if(!PS.hints)S.nohint++;save();const r1=rankOf(tot());stats();drawMap();
+  award('first');if(st===3)award('flaw');if(S.nohint>=5)award('nopeek');if(boss)award('boss');if([0,1,2,3].some(k=>[0,1,2].every(j=>S.stars[k*3+j]===3)))award('sector');if(LV.every((_,k)=>S.stars[k]))award('camp');if(tot()>=36)award('legend');
+  const up=r1!==r0?`<div class="rankup">⬆️ Rank up! You are now a <b>${r1}</b>.</div>`:'';confetti(up||chest?220:st===3?140:70);
+  overlay(`<h2>${boss?'👑 Boss beaten!':WIN}</h2><div class="big">${'★'.repeat(st)}<i>${'★'.repeat(3-st)}</i></div><p>${PS.miss?'Solved with '+PS.miss+' miss'+(PS.miss>1?'es':''):'First try'}${PS.hints?' · '+PS.hints+' hint'+(PS.hints>1?'s':''):''}${gain?' · +'+gain+' XP'+(boss&&gain?' (boss ×2)':''):''}</p>${up}${chest}${PS.it.why?`<div class="sum">${PS.it.why}</div>`:''}
+  <div class="acts"><button class="btn" data-o="again">Replay</button><button class="btn" data-o="map">Map</button>${i<11?'<button class="btn go" data-o="next">Next level</button>':''}</div>`)}
+
+/* ---------- arcade ---------- */
+let AS=null;
+function arcIntro(){overlay(`<h2>Arcade</h2><p>90 seconds. ${ARC_RULES}<br>Each one is worth 100 points plus 50 for every answer in your streak. A wrong answer costs 5 seconds.</p><p>Best score: <b>${S.best}</b></p><div class="acts"><button class="btn" data-o="map">Not now</button><button class="btn go" data-o="arcgo">Start</button></div>`)}
+function arcStart(){if(calm){arcGo();return}let n=3;ov.hidden=false;$('#ovc').style.background='transparent';$('#ovc').style.boxShadow='none';const tick=()=>{$('#ovc').innerHTML=`<div class="cd">${n||'Go!'}</div>`;tone(n?440:880,.15);if(n--<1)setTimeout(()=>{ov.hidden=true;$('#ovc').style.background='';$('#ovc').style.boxShadow='';arcGo()},500);else setTimeout(tick,700)};tick()}
+function arcGo(){clearInterval(AS&&AS.iv);AS={score:0,streak:0,n:0,end:Date.now()+90000};view('vPlay');$('#back').textContent='End run';$('#arcbar').classList.add('on');$('#ptag').textContent='Arcade';arcNext();
+  AS.iv=setInterval(()=>{const t=Math.max(0,Math.ceil((AS.end-Date.now())/1000));$('#atime').textContent=t;$('#atime').parentElement.classList.toggle('hurry',t<=10);if(t<=0)arcEnd()},200);arcHud()}
+function arcNext(){AS.n++;$('#pname').textContent=ARC_NAME+' '+AS.n;startPlay(arcItem(),{arc:true})}
+function arcHud(){$('#ascore').textContent=AS.score;$('#astreak').textContent=(AS.streak>=3?'🔥 ':'')+'×'+(AS.streak+1);$('#astreak').parentElement.classList.toggle('hot',AS.streak>=3)}
+function arcWin(){const pts=100+50*AS.streak;AS.score+=pts;AS.streak++;arcHud();popAt($('#ascore'),'+'+pts);if(AS.streak>=5)award('streak');if(AS.score>=1000)award('arc');if(AS.streak===5||AS.streak===10)confetti(50);pfb.className='fb show ok';pfb.innerHTML='<b>Correct!</b> '+(PS.it.quick||'')+' Next…';setTimeout(()=>{if(AS&&Date.now()<AS.end)arcNext()},900)}
+function arcMiss(){AS.streak=0;AS.end-=5000;arcHud()}
+function arcEnd(){if(!AS)return;clearInterval(AS.iv);const sc=AS.score,nb=sc>S.best,gain=Math.floor(sc/20);if(nb)S.best=sc;S.xp+=gain;save();stats();AS=null;
+  if(nb&&sc)confetti(160);overlay(`<h2>${nb&&sc?'🏅 New record!':'Time!'}</h2><div class="big" style="letter-spacing:0">${sc}</div><p>${nb?'New best score!':'Best: '+S.best} · +${gain} XP</p><div class="acts"><button class="btn" data-o="map">Map</button><button class="btn go" data-o="arcgo">Play again</button></div>`)}
+
+/* ---------- navigation ---------- */
+const VIEWS=['vMap','vPlay','vForge','vLab'];
+function view(v){VIEWS.forEach(x=>$('#'+x).hidden=x!==v);window.scrollTo({top:0})}
+function tabSel(v){$$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.v===v))}
+$$('.tab').forEach(t=>t.onclick=()=>{if(AS){clearInterval(AS.iv);AS=null}const v=t.dataset.v;tabSel(v);
+  if(v==='map'){drawMap();view('vMap')}else if(v==='forge'){view('vForge');forgeOpen()}else if(v==='lab'){view('vLab');labOpen();award('lab')}else{view('vMap');arcIntro()}});
+$('#back').onclick=()=>{if(AS){arcEnd();return}tabSel('map');drawMap();view('vMap')};
+const ov=$('#ov');function overlay(h){$('#ovc').innerHTML=h;ov.hidden=false;const b=ov.querySelector('.btn.go')||ov.querySelector('.btn');if(b)b.focus()}
+ov.addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;ov.hidden=true;const o=b.dataset.o;
+  if(o==='next')openLevel(PS.lvl+1);else if(o==='again')openLevel(PS.lvl);else if(o==='arcgo'){tabSel('arc');arcStart()}else{tabSel('map');drawMap();view('vMap')}});
+$('#rs').onclick=()=>{S={stars:{},xp:0,best:0,forged:0,badges:{},nohint:0,chests:{},labbed:0};save();stats();drawMap()};
+stats();drawMap();forgeInit();
+
+}
+</script>
+</body>
+</html>

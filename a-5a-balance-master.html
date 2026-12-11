@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A.5A - Balance Master: Solving Linear Equations</title>
+<meta name="claude:search" content="A.5A - Balance Master is an Algebra I game about solving linear equations in one variable, including the distributive property and variables on both sides, using balance-scale moves. It has a 12-level campaign with stars and boss levels, special cases with no solution and infinitely many solutions, a 90-second arcade, a Forge where students build equations to meet an order, and a Lab with a substitution checker.">
+<meta name="description" content="A.5A - Balance Master is an Algebra I game about solving linear equations in one variable, including the distributive property and variables on both sides, using balance-scale moves. It has a 12-level campaign with stars and boss levels, special cases with no solution and infinitely many solutions, a 90-second arcade, a Forge where students build equations to meet an order, and a Lab with a substitution checker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#12131a;--mut:#575c70;--line:#dcdfe9;--grid:#eceef4;--axis:#878ca0;--brand:#364fc7;--l1:#e8336a;--l2:#6a3fd6;--pin:#f5a300;--card:#f2f7fa;--ok:#0b8a5a;--bad:#cf2f26;--gold:#f5b400}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e1116;--ink:#eef0f7;--mut:#a5aabf;--line:#2b303f;--grid:#1a1e29;--axis:#5f6579;--brand:#748ffc;--l1:#ff6f93;--l2:#a98bff;--pin:#ffc24a;--card:#151b24;--ok:#3fd69b;--bad:#ff8077}}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.top{background:var(--brand);color:#fff;padding:clamp(20px,3vw,32px) max(5vw,16px) 0}
+.in{max-width:1240px;margin:0 auto}
+.hd{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;justify-content:space-between}
+.top h1{font-size:clamp(34px,6vw,52px);font-weight:800;letter-spacing:-.02em}
+.top h1 .x{display:inline-block;transform:rotate(45deg);font-size:.8em;margin:0 4px}
+.teks{display:inline-block;background:rgba(255,255,255,.2);border-radius:999px;padding:2px 10px;font-size:14px;font-weight:700;margin-bottom:6px}
+.sub{opacity:.92;margin-top:8px;max-width:62ch}
+.stats{display:flex;flex-wrap:wrap;gap:8px}
+.st{background:rgba(0,0,0,.2);border-radius:12px;padding:8px 14px;line-height:1.2}
+.st small{display:block;opacity:.8;font-size:13px}.st b{font-size:20px;white-space:nowrap}
+.snd{background:rgba(255,255,255,.16);border:0;color:#fff;border-radius:12px;padding:0 14px;min-height:48px}
+.tabs{display:flex;gap:6px;margin-top:20px;overflow-x:auto}
+.tab{flex:none;border:0;background:rgba(255,255,255,.16);color:#fff;padding:12px 20px;border-radius:12px 12px 0 0;min-height:48px;font-weight:500}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink);font-weight:700}
+main{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,32px) max(5vw,16px) 48px}
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:24px}
+.how div{background:var(--card);border-radius:14px;padding:12px 14px;font-size:15px}
+.how b{display:block;font-size:16px}
+@media(max-width:760px){.how{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sec{margin-bottom:22px}.sec h2{font-size:22px}.sec p{margin:2px 0 10px;color:var(--mut)}
+.lvls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:620px){.lvls{grid-template-columns:minmax(0,1fr)}}
+.lv{text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:16px;padding:12px 14px;min-height:92px;display:grid;align-content:space-between}
+.lv:hover:not(:disabled){border-color:var(--brand)}
+.lv .n{font-size:13px;color:var(--mut)}.lv .t{font-weight:700;font-size:17px}
+.lv .s{color:var(--gold);font-size:18px;letter-spacing:2px}.lv .s i{color:var(--line);font-style:normal}
+.lv:disabled{opacity:.5;cursor:default;background:var(--card)}
+.tn{border-top:1px solid var(--line);margin-top:28px;padding-top:12px;color:var(--mut);font-size:15px;max-width:84ch}
+.tn summary{cursor:pointer;font-weight:700;color:var(--ink);min-height:44px;display:flex;align-items:center}
+.lnk{background:none;border:0;color:var(--brand);text-decoration:underline;padding:8px 0;min-height:44px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:16px}
+.bk{border:1.5px solid var(--line);background:var(--bg);border-radius:12px;min-height:44px;padding:0 14px}
+.bar h2{font-size:clamp(22px,3vw,30px)}.bar .tag{color:var(--mut);font-size:15px}
+.arcbar{display:none;gap:8px;margin-left:auto}.arcbar.on{display:flex}.arcbar .st{background:var(--card);color:var(--ink)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start}
+@media(max-width:820px){.duo{grid-template-columns:minmax(0,1fr)}}
+.board{border:1.5px solid var(--line);border-radius:18px;padding:6px;background:var(--bg);max-width:540px;width:100%}
+.board svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.board svg [data-h]{cursor:grab}
+.cover{display:grid;place-items:center;aspect-ratio:1;background:var(--card);border-radius:14px;color:var(--mut);text-align:center;padding:20px}
+.side{display:grid;gap:12px}
+.tip{background:var(--card);border-radius:14px;padding:12px 16px}
+.tip.ctx{border-left:5px solid var(--brand);font-size:17px}
+.sys{border:2px solid var(--line);border-radius:16px;padding:12px 16px;font-size:20px;font-weight:700;display:grid;gap:4px}
+.sys .e1{color:var(--l1)}.sys .e2{color:var(--l2)}
+.sys small{font-size:14px;color:var(--mut);font-weight:400}
+.cards{display:grid;gap:8px}
+.cards button{text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 14px;min-height:48px;font-size:17px}
+.cards button[aria-pressed=true]{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 10%,var(--bg))}
+.kind{display:flex;flex-wrap:wrap;gap:8px}
+.kind button{flex:1 1 150px;border:2px solid var(--line);background:var(--bg);border-radius:12px;min-height:48px;padding:0 12px}
+.kind button[aria-pressed=true]{border-color:var(--brand);background:var(--brand);color:#fff;font-weight:700}
+.ans{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:20px;font-weight:700}
+.ans input{width:5.2em;min-height:48px;border:2px solid var(--line);border-radius:12px;background:var(--bg);text-align:center;font-size:20px;font-weight:700}
+.ans label{font-size:15px;font-weight:500;color:var(--mut)}
+.pad{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--card);border-radius:14px;padding:10px 12px}
+.pad label{font-weight:700}
+.pad select{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);padding:0 8px}
+.pad button{min-height:44px;min-width:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-size:18px;font-weight:700}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.btn{min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:0 18px;font-weight:500}
+.btn.go{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700;padding:0 26px}
+.btn:disabled{opacity:.45;cursor:default}
+.fb{border-radius:14px;padding:12px 16px;display:none}
+.fb.show{display:block}
+.fb.ok{background:color-mix(in srgb,var(--ok) 14%,var(--bg));border-left:5px solid var(--ok)}
+.fb.no{background:color-mix(in srgb,var(--bad) 12%,var(--bg));border-left:5px solid var(--bad)}
+.fb.hint{background:var(--card);border-left:5px solid var(--pin)}
+.fb ul{margin:6px 0 0;padding-left:20px}
+.chk{font-size:15px;color:var(--mut)}.chk b{color:var(--ink)}
+.spec{background:var(--card);border-radius:14px;padding:14px 16px;font-size:18px}
+.spec b{color:var(--brand)}
+.ov{position:fixed;inset:0;background:rgba(10,10,25,.55);display:grid;place-items:center;padding:16px;z-index:9}
+.ovc{background:var(--bg);border-radius:22px;padding:26px;max-width:460px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.ovc h2{font-size:32px;margin-bottom:6px}
+.big{font-size:46px;letter-spacing:6px;color:var(--gold)}.big i{color:var(--line);font-style:normal}
+.ovc p{color:var(--mut);margin:8px 0}
+.ovc .sum{background:var(--card);border-radius:12px;padding:10px;text-align:left;font-size:15px;color:var(--ink)}
+.ovc .acts{justify-content:center;margin-top:16px}
+:root{--sub:var(--mut);--warn:#f59f00}
+
+.fr{display:inline-flex;flex-direction:column;align-items:center;gap:4px}.fr input{width:4.2em;min-height:42px}.fr .ln{width:100%;height:3px;border-radius:2px;background:var(--ink)}
+.ff{display:inline-flex;align-items:center;gap:6px;vertical-align:middle}.ff>input,.ff .fr input{width:3.6em;min-height:44px;border:2px solid var(--line);border-radius:12px;background:var(--bg);text-align:center;font-size:19px;font-weight:700}.ff .ffb{min-height:36px;min-width:40px;border-radius:9px;border:1.5px solid var(--line);background:var(--bg);font-size:13px;font-weight:700;padding:0 6px}
+.unit{font-size:18px;color:var(--mut);font-weight:500}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.step{display:flex;align-items:center;gap:6px;background:var(--card);border-radius:12px;padding:6px 10px}
+.step label{font-weight:700;font-size:15px}
+.step button{min-width:44px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-size:20px;font-weight:700}
+.step span{min-width:2.4em;text-align:center;font-weight:800;font-size:18px}
+.step select{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-size:18px;padding:0 8px}
+.step input[type=range]{width:160px}
+.read{background:var(--card);border-radius:14px;padding:10px 14px;margin-top:10px;font-size:16px}
+.q{font-size:19px}
+.cards button{font-size:19px}
+.xpb{margin-top:8px;max-width:340px}.xpb .tr{height:10px;border-radius:99px;background:rgba(0,0,0,.25);overflow:hidden}.xpb .fl{height:100%;background:var(--gold);border-radius:99px;transition:width .6s}
+.xpb small{display:block;font-size:13px;opacity:.9;margin-top:3px}
+.shelf{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.bdg{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:14px;padding:6px 12px 6px 8px;font-size:14px;line-height:1.2;max-width:220px}
+.bdg i{font-style:normal;font-size:24px}.bdg b{display:block;font-size:14px}.bdg span{color:var(--mut);font-size:12px}
+.bdg.off{opacity:.45;filter:grayscale(1)}.bdg.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--bg))}
+.shelfh{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}.shelfh h2{font-size:22px}.shelfh span{color:var(--mut)}
+.sec h2 .prog{font-size:15px;font-weight:500;color:var(--mut);margin-left:8px}
+.lv.boss{border-color:color-mix(in srgb,var(--gold) 60%,var(--line))}.lv .n .bt{color:var(--gold);font-weight:700}
+.toasts{position:fixed;right:16px;bottom:16px;display:grid;gap:8px;z-index:20;pointer-events:none}
+.toast{background:var(--ink);color:var(--bg);border-radius:16px;padding:10px 16px;display:flex;gap:10px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:tin .4s ease-out}
+.toast i{font-style:normal;font-size:28px}.toast small{display:block;opacity:.8}
+@keyframes tin{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.shake{animation:shk .4s}@keyframes shk{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.pop{position:fixed;font-weight:800;font-size:28px;color:var(--gold);pointer-events:none;z-index:15;text-shadow:0 2px 0 rgba(0,0,0,.3);animation:pup 1s ease-out forwards}
+@keyframes pup{to{transform:translateY(-60px);opacity:0}}
+.arcbar .st.hot b{color:var(--bad)}.arcbar .st.hurry{animation:pls .5s infinite alternate}@keyframes pls{to{background:color-mix(in srgb,var(--bad) 30%,var(--card))}}
+.cd{font-size:120px;font-weight:800;color:#fff;animation:cdz .9s ease-out}@keyframes cdz{from{transform:scale(1.8);opacity:0}to{transform:scale(1);opacity:1}}
+.rankup{background:var(--gold);color:#12131a;border-radius:12px;padding:8px 12px;font-weight:700;margin:8px 0}
+canvas.cf{position:fixed;inset:0;pointer-events:none;z-index:30}
+.kinds{display:flex;flex-wrap:wrap;gap:6px}.teks.kr{background:#fff;color:#12131a}.teks.ks{background:rgba(255,255,255,.22);color:#fff;border:1.5px solid rgba(255,255,255,.75)}:root{--xb:#5f3dc4}@media (prefers-color-scheme:dark){:root{--xb:#9775fa}}
+.board svg{display:block;width:100%;height:auto}
+.bigeq{font-size:clamp(22px,3vw,30px);font-weight:800;text-align:center;padding:6px 0 4px}
+.mv{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--card);border-radius:14px;padding:10px 12px;margin-top:10px}
+.mv select,.mv .mamt{min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-size:17px;padding:0 10px}
+.mv .mamt{width:7em;text-align:center;font-weight:700}
+.mmsg{min-height:24px;margin-top:8px;font-size:16px}.mmsg.ok{color:var(--ok)}.mmsg.no{color:var(--bad)}
+.log{margin:6px 0 0;padding-left:22px;font-size:15px;color:var(--mut)}.log li{margin:2px 0}</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a href="index.html" style="display:inline-block;color:#fff;opacity:.9;text-decoration:none;font-weight:500;margin-bottom:10px;padding:6px 0;min-height:32px">← All games</a>
+  <div class="hd">
+    <div><div class="kinds"><span class="teks kr">Readiness · A.5A · 8.8C</span></div><h1>Balance Master</h1><div class="sub">An equation is a balanced scale. Whatever you do to one side, do to the other, and strip it down until x stands alone.</div></div>
+    <div class="stats"><div class="st"><small>Rank</small><b id="rank">Balance Rookie</b></div><div class="st"><small>Stars</small><b id="stars">0 / 36</b></div><div class="st"><small>XP</small><b id="xp">0</b></div><button class="snd" id="snd" aria-pressed="true">Sound on</button></div>
+  </div>
+  <div class="xpb" aria-live="polite"><div class="tr"><div class="fl" id="xpfill" style="width:0"></div></div><small id="xpnext"></small></div>
+  <nav class="tabs" role="tablist"><button class="tab" role="tab" data-v="map" aria-selected="true">Campaign</button><button class="tab" role="tab" data-v="arc" aria-selected="false">Arcade</button><button class="tab" role="tab" data-v="forge" aria-selected="false">Forge</button><button class="tab" role="tab" data-v="lab" aria-selected="false">Lab</button></nav>
+</div></header>
+
+<main>
+<section id="vMap">
+  <div class="how"><div><b>Keep it balanced</b>Do the same move to both sides.</div><div><b>Distribute first</b>Clear parentheses, then gather like terms.</div><div><b>Gather the x</b>Add or subtract an x-term, like 2x.</div><div><b>Stars</b>Clear the level, no wrong answers, no hints.</div></div>
+  <div class="shelfh"><h2>Badges</h2><span id="bcount"></span></div>
+  <div class="shelf" id="shelf"></div>
+  <div id="map"></div>
+  <details class="tn"><summary>For teachers</summary><ul><li><b>STAAR designation: A.5A is a readiness standard; 8.8C is a readiness standard.</b></li><li>Readiness standard A.5A: solve linear equations in one variable, including those that need the distributive property and those with variables on both sides.</li><li>Students solve by choosing moves (distribute, add, subtract, multiply, divide) that the game applies to both sides. The scale shows x-blocks and unit counters for small integers, and every move is logged so students can see their steps.</li><li>Sector 1 is two-step equations (including a fractional coefficient). Sector 2 uses the distributive property. Sector 3 has variables on both sides. Sector 4 has an identity, a contradiction, and a cost comparison.</li><li>Arcade gives fast equations to solve, with the moves available. Forge has students build ax + b = cx + d to meet an order (a given solution, no solution, or infinitely many). Lab has preset equations and a substitution checker.</li>
+    <li>Four ways to practice: <b>Campaign</b> (12 levels in 4 sectors, up to 3 stars each), <b>Arcade</b> (90 seconds of timed practice), <b>Forge</b> (build something that meets an order; many answers work) and <b>Lab</b> (free exploration).</li>
+    <li>Rewards: badges for milestones, a +100 XP bonus for clearing every level in a sector, the last level of each sector is a boss level worth double XP, and celebrations on rank-ups. Stars: 1 for clearing a level, 1 for no wrong answers, 1 for no hints. Levels unlock in order. Add <b>#unlock</b> to the end of the link to open every level for a demo. Progress is saved only in each student's own browser.</li>
+  </ul><button class="lnk" id="rs">Reset my progress</button></details>
+</section>
+
+<section id="vPlay" hidden>
+  <div class="bar"><button class="bk" id="back">← Map</button><div><div class="tag" id="ptag"></div><h2 id="pname"></h2></div>
+    <div class="arcbar" id="arcbar"><div class="st"><small>Time</small><b id="atime">90</b></div><div class="st"><small>Score</small><b id="ascore">0</b></div><div class="st"><small>Streak</small><b id="astreak">×1</b></div></div></div>
+  <div class="duo">
+    <div><div class="board" style="padding:8px"><svg id="pscale" viewBox="0 0 440 210" role="img" aria-label="Balance scale"></svg><div class="bigeq" id="peq" aria-live="polite"></div></div>
+<div class="mv" id="pmv"><button class="btn" data-mv="dist" type="button">Distribute</button>
+<select class="mop" aria-label="Move"><option value="+">Add</option><option value="-">Subtract</option><option value="*">Multiply by</option><option value="/">Divide by</option></select>
+<input class="mamt" aria-label="Amount, like 3 or 2x" placeholder="3 or 2x" autocomplete="off"><button class="btn go" data-mv="go" type="button">Do it to both sides</button>
+<button class="btn" data-mv="undo" type="button">Undo</button><button class="btn" data-mv="reset" type="button">Reset</button></div>
+<div class="mmsg" id="pmsg" aria-live="polite"></div><ol class="log" id="plog"></ol></div>
+    <div class="side">
+      <div class="tip ctx" id="ptip"></div>
+      <div class="cards" id="pcards" hidden role="group" aria-label="Choose an answer"></div>
+      <div class="ans" id="pans"><input id="av" inputmode="decimal" autocomplete="off" aria-label="Your answer"><span class="fr" id="afr" hidden><input id="avn" inputmode="numeric" autocomplete="off" aria-label="Numerator (top)"><span class="ln"></span><input id="avd" inputmode="numeric" autocomplete="off" aria-label="Denominator (bottom)"></span><span class="unit" id="aunit"></span><button class="btn" id="afb" type="button" hidden>Type a fraction</button></div>
+      <div class="acts"><button class="btn go" id="lock">Check</button><button class="btn" id="hint">Hint</button></div>
+      <div class="fb" id="pfb" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section id="vForge" hidden>
+  <div class="bar"><div><div class="tag">Forge · built: <b id="fcount">0</b></div><h2>Build an equation that fits the order</h2></div></div>
+  <div class="duo">
+  <div><div class="board" style="padding:14px"><div class="bigeq" id="feq"></div></div>
+  <div class="ctrl" id="fctl"></div></div>
+  <div class="side">
+    <div class="spec" id="fspec"></div>
+    <div class="tip">Set the four numbers in <b>ax + b = cx + d</b>. Plan it first, then check it by solving.</div>
+    <div class="tip" id="fread"></div>
+    <div class="acts"><button class="btn go" id="fsub">Submit equation</button><button class="btn" id="fnew">New order</button></div>
+    <div class="fb" id="ffb" aria-live="polite"></div>
+  </div>
+</div>
+</section>
+
+<section id="vLab" hidden>
+  <div class="bar"><div><div class="tag">Lab · free exploration</div><h2>Balance lab</h2></div></div>
+  <div class="duo">
+  <div><div class="board" style="padding:8px"><svg id="lscale" viewBox="0 0 440 210" role="img" aria-label="Balance scale"></svg><div class="bigeq" id="leq" aria-live="polite"></div></div>
+<div class="mv" id="lmv"><button class="btn" data-mv="dist" type="button">Distribute</button>
+<select class="mop" aria-label="Move"><option value="+">Add</option><option value="-">Subtract</option><option value="*">Multiply by</option><option value="/">Divide by</option></select>
+<input class="mamt" aria-label="Amount, like 3 or 2x" placeholder="3 or 2x" autocomplete="off"><button class="btn go" data-mv="go" type="button">Do it to both sides</button>
+<button class="btn" data-mv="undo" type="button">Undo</button><button class="btn" data-mv="reset" type="button">Reset</button></div>
+<div class="mmsg" id="lmsg" aria-live="polite"></div><ol class="log" id="llog"></ol></div>
+  <div class="side">
+    <div class="tip"><label for="lpre"><b>Pick an equation</b></label><br><select id="lpre" style="min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-size:17px;margin-top:6px;max-width:100%"></select></div>
+    <div class="tip"><b>Check by substituting.</b> Try a value for x:<div class="ans" style="margin-top:8px"><input id="lx" inputmode="decimal" aria-label="Value of x" value="2"><button class="btn" id="lgo" type="button">Test</button></div><div id="lsub" style="margin-top:6px"></div></div>
+    <div class="tip">Every move must keep the scale balanced: whatever you do to one side, you do to the other. Try solving the same equation two different ways.</div>
+  </div>
+</div>
+</section>
+</main>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="ov" id="ov" hidden><div class="ovc" id="ovc" role="dialog" aria-modal="true"></div></div>
+<script>
+{
+const KEY='balancemaster-v1',RANKS=[[0,'Balance Rookie'],[6,'Balance Apprentice'],[14,'Balance Pro'],[24,'Balance Expert'],[32,'Balance Master'],[36,'Balance Legend']],WIN='Balanced!',ARC_RULES='Solve linear equations. Type x, or use the moves.',ARC_NAME='Equation';
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)];
+const near=(a,b,t=1e-6)=>Math.abs(a-b)<=t,cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+const fmt=(n,d=3)=>{n=+(+n).toFixed(d);return (n<0?'−':'')+Math.abs(n).toLocaleString('en-US',{maximumFractionDigits:d})};
+const num=v=>{v=(v||'').trim().replace(/[−–]/g,'-').replace(/,/g,'').replace(/\s*(°|degrees?|feet|ft|inches|in\.?|meters|m|units?)$/i,'');if(/^-?(\d+\.?\d*|\.\d+)$/.test(v))return+v;const m=v.match(/^(-?\d+)\s*\/\s*(-?\d+)$/);return m&&+m[2]!==0?+m[1]/+m[2]:NaN};
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1};
+function frac(v){v=+v;if(!isFinite(v))return String(v);if(Math.abs(v-Math.round(v))<1e-9)return fmt(Math.round(v));for(let d=2;d<=60;d++){const n=v*d;if(Math.abs(n-Math.round(n))<1e-7)return(v<0?'−':'')+Math.abs(Math.round(n))+'/'+d}return fmt(v,3)}
+function fracField(id,label){return`<span class="ff" id="${id}"><input class="ffw" inputmode="decimal" autocomplete="off" aria-label="${label}"><span class="fr" hidden><input class="ffn" inputmode="numeric" autocomplete="off" aria-label="${label} numerator"><span class="ln"></span><input class="ffd" inputmode="numeric" autocomplete="off" aria-label="${label} denominator"></span><button type="button" class="ffb" title="Switch between a fraction and a decimal" aria-label="Enter as a fraction">a/b</button></span>`}
+function ffVal(id){const r=document.getElementById(id);if(!r.querySelector('.fr').hidden){const n=num(r.querySelector('.ffn').value),d=num(r.querySelector('.ffd').value);return d===0?NaN:n/d}return num(r.querySelector('.ffw').value)}
+function ffClear(id){const r=document.getElementById(id);r.querySelectorAll('input').forEach(i=>i.value='');r.querySelector('.fr').hidden=true;r.querySelector('.ffw').hidden=false;r.querySelector('.ffb').textContent='a/b'}
+document.addEventListener('click',e=>{const b=e.target.closest('.ffb');if(!b)return;const r=b.parentNode,fr=r.querySelector('.fr'),on=fr.hidden;fr.hidden=!on;r.querySelector('.ffw').hidden=on;b.textContent=on?'0.5':'a/b';b.setAttribute('aria-label',on?'Enter as a decimal':'Enter as a fraction');if(on)r.querySelector('.ffn').focus()});
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+
+
+const SECT=[['Sector 1 · Two steps','Undo the adding, then undo the multiplying.'],['Sector 2 · Distribute first','Clear the parentheses, then solve.'],['Sector 3 · Variables on both sides','Gather the x-terms on one side.'],['Sector 4 · Special cases and stories','No solution, infinitely many, and a real decision.']];
+const S0=(k,c,p)=>({k:k||0,c:c||0,p:p||null}),P=(a,q,r)=>({a,q,r});
+const cpy=o=>JSON.parse(JSON.stringify(o));
+const cf=(v,x)=>{if(x){if(Math.abs(v-1)<1e-9)return'x';if(Math.abs(v+1)<1e-9)return'−x';const a=Math.abs(v);return(v<0?'−':'')+(Number.isInteger(+a.toFixed(9))?fmt(a):'('+frac(a)+')')+'x'}return frac(v)};
+function sideTxt(s){const parts=[];if(s.p){const a=s.p.a,inner=[s.p.q?cf(s.p.q,1):'',s.p.r?(s.p.q?(s.p.r<0?' − ':' + ')+frac(Math.abs(s.p.r)):frac(s.p.r)):''].join('');parts.push((Math.abs(a-1)<1e-9?'':Math.abs(a+1)<1e-9?'−':frac(a))+'('+inner+')')}
+  if(Math.abs(s.k)>1e-9)parts.push(cf(s.k,1));if(Math.abs(s.c)>1e-9)parts.push(frac(s.c));if(!parts.length)return'0';
+  return parts.map((t,i)=>i===0?t:(t[0]==='−'?' − '+t.slice(1):' + '+t)).join('')}
+const eqTxt=E=>sideTxt(E.L)+' = '+sideTxt(E.R);
+function parseAmt(t){t=(t||'').trim().replace(/[−–]/g,'-').replace(/\s/g,'');const m=t.match(/^([-+]?[\d./]*)x$/);if(m){const s=m[1],k=s===''||s==='+'?1:s==='-'?-1:num(s);return isNaN(k)?null:{k,c:0}}const v=num(t);return isNaN(v)?null:{k:0,c:v}}
+function solvedVal(E){const A=E.L,B=E.R;if(A.p||B.p)return null;if(Math.abs(A.k-1)<1e-9&&Math.abs(A.c)<1e-9&&Math.abs(B.k)<1e-9)return B.c;if(Math.abs(B.k-1)<1e-9&&Math.abs(B.c)<1e-9&&Math.abs(A.k)<1e-9)return A.c;return null}
+function evalS(s,x){return(s.p?s.p.a*(s.p.q*x+s.p.r):0)+s.k*x+s.c}
+function noX(E){return!E.L.p&&!E.R.p&&Math.abs(E.L.k-E.R.k)<1e-9}
+
+/* ---------- balance engine ---------- */
+function mkEngine(pre,onChange){const st={E:null,start:null,hist:[],log:[]};const $p=s=>$('#'+pre+s);
+  function scaleS(E){const pan=(s,cx)=>{let items='';const ik=Math.round(s.k),ic=Math.round(s.c),blocky=!s.p&&Math.abs(s.k-ik)<1e-9&&Math.abs(s.c-ic)<1e-9&&Math.abs(ik)<=6&&Math.abs(ic)<=12;
+      if(blocky){let i=0;const slot=()=>{const col=i%6,row=Math.floor(i/6);i++;return[cx-75+col*30,128-row*28]};
+        for(let n=0;n<Math.abs(ik);n++){const[x,y]=slot();items+=`<rect x="${x}" y="${y-22}" width="26" height="24" rx="4" style="fill:${ik>0?'var(--xb)':'var(--bg)'};stroke:var(--xb)" stroke-width="2"/><text x="${x+13}" y="${y-5}" text-anchor="middle" font-size="14" font-weight="800" style="fill:${ik>0?'#fff':'var(--xb)'}">${ik>0?'x':'−x'}</text>`}
+        for(let n=0;n<Math.abs(ic);n++){const[x,y]=slot();items+=`<circle cx="${x+13}" cy="${y-10}" r="11" style="fill:${ic>0?'var(--gold)':'var(--bad)'};stroke:var(--ink)" stroke-width="1.2"/><text x="${x+13}" y="${y-5}" text-anchor="middle" font-size="13" font-weight="800" style="fill:#12131a">${ic>0?'1':'−1'}</text>`}
+        if(!i)items=`<text x="${cx}" y="118" text-anchor="middle" font-size="18" font-weight="800" style="fill:var(--mut)">0</text>`}
+      else items=`<text x="${cx}" y="118" text-anchor="middle" font-size="19" font-weight="800" style="fill:var(--ink)">${sideTxt(s)}</text>`;
+      return`<path d="M${cx-95} 140 L${cx+95} 140 L${cx+80} 155 L${cx-80} 155 Z" style="fill:var(--card);stroke:var(--ink)" stroke-width="2"/><line x1="${cx}" y1="40" x2="${cx-90}" y2="140" style="stroke:var(--mut)"/><line x1="${cx}" y1="40" x2="${cx+90}" y2="140" style="stroke:var(--mut)"/>${items}`};
+    return`<line x1="110" y1="40" x2="330" y2="40" stroke-width="6" stroke-linecap="round" style="stroke:var(--ink)"/><path d="M220 40 L200 200 L240 200 Z" style="fill:var(--mut)"/><circle cx="220" cy="40" r="7" style="fill:var(--gold);stroke:var(--ink)"/>`+pan(E.L,110)+pan(E.R,330)}
+  function render(){const E=st.E;$p('scale').innerHTML=scaleS(E);$p('eq').textContent=eqTxt(E);$p('mv').querySelector('[data-mv=dist]').disabled=!(E.L.p||E.R.p);
+    $p('log').innerHTML=st.log.map(l=>`<li>${l}</li>`).join('');const v=solvedVal(E),m=$p('msg');
+    if(v!=null){m.className='mmsg ok';m.innerHTML=`x is alone: <b>x = ${frac(v)}</b>.`}else if(noX(E)){const t=Math.abs(E.L.c-E.R.c)<1e-9;m.className='mmsg ok';m.innerHTML=`The x-terms are gone: <b>${eqTxt(E)}</b> is ${t?'always true':'never true'}.`}else{m.className='mmsg';m.textContent=''}
+    if(onChange)onChange()}
+  function say(t,bad1){const m=$p('msg');m.className='mmsg'+(bad1?' no':'');m.textContent=t}
+  function apply(op,a){const E=cpy(st.E);
+    if(op==='dist'){[E.L,E.R].forEach(s=>{if(s.p){s.k+=s.p.a*s.p.q;s.c+=s.p.a*s.p.r;s.p=null}});return{E,log:'Distribute'}}
+    if(op==='+'||op==='-'){const g=op==='+'?1:-1;[E.L,E.R].forEach(s=>{s.k+=g*a.k;s.c+=g*a.c});return{E,log:`${op==='+'?'Add':'Subtract'} ${a.k?cf(a.k,1):frac(a.c)} on both sides`}}
+    if(a.k)return{err:'Multiply or divide by a number, not by x.'};if(Math.abs(a.c)<1e-12)return{err:op==='*'?'Multiplying by 0 erases the equation. Pick another number.':'You cannot divide by 0.'};
+    const f=op==='*'?a.c:1/a.c;[E.L,E.R].forEach(s=>{s.k*=f;s.c*=f;if(s.p)s.p.a*=f});return{E,log:`${op==='*'?'Multiply':'Divide'} both sides by ${frac(a.c)}`}}
+  $p('mv').addEventListener('click',e=>{const b=e.target.closest('[data-mv]');if(!b||!st.E||st.lock)return;const k=b.dataset.mv;
+    if(k==='undo'){if(st.hist.length){st.E=st.hist.pop();st.log.pop();render()}return}
+    if(k==='reset'){st.E=cpy(st.start);st.hist=[];st.log=[];render();return}
+    let r;if(k==='dist')r=apply('dist');else{const a=parseAmt($p('mv').querySelector('.mamt').value);if(!a)return say('Type an amount, like 3, −4, 1/2 or 2x.',1);r=apply($p('mv').querySelector('.mop').value,a)}
+    if(r.err)return say(r.err,1);st.hist.push(st.E);st.E=r.E;st.log.push(r.log+' → '+eqTxt(r.E));$p('mv').querySelector('.mamt').value='';tone(520,.06);render()});
+  $p('mv').querySelector('.mamt').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$p('mv').querySelector('[data-mv=go]').click()}});
+  return{st,set(E){st.E=cpy(E);st.start=cpy(E);st.hist=[];st.log=[];st.lock=false;$p('mv').querySelector('.mamt').value='';render()},render}}
+
+/* ---------- play ---------- */
+const PE=mkEngine('p');
+const EQ=(L,R)=>({L,R});
+const solveChk=want=>()=>{const v=solvedVal(PE.st.E);if(v==null)return PE.st.E.L.p||PE.st.E.R.p?'Not solved yet. Start by distributing.':'Not solved yet. Keep going until x is alone on one side.';return Math.abs(v-want)<1e-9?null:`x = ${frac(v)} does not make the original equation true. Undo and check each move.`};
+const lv=(n,q,E,want,hints,why)=>({n,q,inp:'none',setup:()=>PE.set(E),check:solveChk(want),hints,why,onSolve:()=>{PE.st.lock=true}});
+const LV=[
+ lv('Two steps','Solve <b>3x + 5 = 20</b>. Use the moves to get x alone.',EQ(S0(3,5),S0(0,20)),5,['Subtract 5 from both sides first.','Then divide both sides by 3.'],'3x + 5 = 20 → 3x = 15 → x = 5. Check: 3(5) + 5 = 20 ✓'),
+ lv('Fraction of x','Solve <b>(1/4)x − 2 = 3</b>.',EQ(S0(.25,-2),S0(0,3)),20,['Add 2 to both sides.','Multiply both sides by 4 to undo the 1/4.'],'(1/4)x = 5, so x = 20. Check: 20 ÷ 4 − 2 = 3 ✓'),
+ lv('Negative coefficient','Solve <b>−2x + 7 = −9</b>.',EQ(S0(-2,7),S0(0,-9)),8,['Subtract 7 from both sides.','Divide both sides by −2. A negative divided by a negative is positive.'],'−2x = −16, so x = 8. Check: −2(8) + 7 = −9 ✓'),
+ lv('Distribute','Solve <b>2(x + 3) = 14</b>.',EQ(S0(0,0,P(2,1,3)),S0(0,14)),4,['Press Distribute: 2(x + 3) = 2x + 6.','2x + 6 = 14. Subtract 6, then divide by 2.'],'2x + 6 = 14 → 2x = 8 → x = 4. (You could also divide by 2 first: x + 3 = 7.)'),
+ lv('Negative outside','Solve <b>−3(2x − 4) = 30</b>.',EQ(S0(0,0,P(-3,2,-4)),S0(0,30)),-3,['Distribute: −3 · 2x = −6x and −3 · (−4) = +12.','−6x + 12 = 30. Subtract 12, then divide by −6.'],'−6x + 12 = 30 → −6x = 18 → x = −3.'),
+ lv('Distribute and combine','Solve <b>4(x − 1) + 2x = 20</b>.',EQ(S0(2,0,P(4,1,-1)),S0(0,20)),4,['Distribute: 4x − 4 + 2x. The game combines like terms for you: 6x − 4.','6x − 4 = 20. Add 4, then divide by 6.'],'4x − 4 + 2x = 6x − 4 = 20 → 6x = 24 → x = 4.'),
+ lv('Both sides','Solve <b>5x − 3 = 2x + 12</b>.',EQ(S0(5,-3),S0(2,12)),5,['Subtract 2x from both sides (type 2x).','3x − 3 = 12. Add 3, then divide by 3.'],'5x − 3 = 2x + 12 → 3x − 3 = 12 → 3x = 15 → x = 5.'),
+ lv('Gather the x','Solve <b>7 − 2x = 3x − 8</b>.',EQ(S0(-2,7),S0(3,-8)),3,['Add 2x to both sides so all the x-terms are positive on the right.','7 = 5x − 8. Add 8, then divide by 5.'],'7 = 5x − 8 → 15 = 5x → x = 3.'),
+ lv('Both sides, distributed','Solve <b>3(x + 2) = x + 14</b>.',EQ(S0(0,0,P(3,1,2)),S0(1,14)),4,['Distribute: 3x + 6 = x + 14.','Subtract x, subtract 6, then divide by 2.'],'3x + 6 = x + 14 → 2x + 6 = 14 → 2x = 8 → x = 4.'),
+ {n:'Always true?',inp:'choice',keep:true,q:'Solve <b>2(x + 4) = 2x + 8</b> with the moves. How many solutions are there?',opts:['Infinitely many solutions','No solution','Exactly one: x = 0','Exactly one: x = 4'],ok:0,setup:()=>PE.set(EQ(S0(0,0,P(2,1,4)),S0(2,8))),
+  fix:v=>v===1?'After distributing, both sides are 2x + 8. Subtract 2x: 8 = 8. Is that ever false?':'Distribute and subtract 2x. What happens to x?',hints:['Distribute: 2x + 8 = 2x + 8.','Subtract 2x: 8 = 8, which is always true.'],why:'2x + 8 = 2x + 8 is true for every x: infinitely many solutions. Both sides are the same expression.'},
+ {n:'Never true?',inp:'choice',keep:true,q:'Solve <b>3x + 5 = 3(x + 1)</b> with the moves. How many solutions are there?',opts:['Infinitely many solutions','No solution','Exactly one: x = 1','Exactly one: x = 2'],ok:1,setup:()=>PE.set(EQ(S0(3,5),S0(0,0,P(3,1,1)))),
+  fix:v=>v===0?'After subtracting 3x you get 5 = 3. Is that ever true?':'Distribute, then subtract 3x from both sides. Where did x go?',hints:['Distribute: 3x + 5 = 3x + 3.','Subtract 3x: 5 = 3, which is never true.'],why:'3x + 5 = 3x + 3 becomes 5 = 3, which is false for every x: no solution. The lines y = 3x + 5 and y = 3x + 3 are parallel.'},
+ lv('Gym deal','Gym A costs <b>$40</b> to join plus <b>$15 a month</b>. Gym B costs <b>$70</b> plus <b>$10 a month</b>. Solve <b>15x + 40 = 10x + 70</b> to find when they cost the same.',EQ(S0(15,40),S0(10,70)),6,['Subtract 10x from both sides.','5x + 40 = 70. Subtract 40, then divide by 5.'],'5x + 40 = 70 → 5x = 30 → x = 6. After 6 months both gyms cost $130.')];
+LV.slice(0,9).concat([LV[11]]).forEach(L=>L.note='Use the moves below the scale. Type 2x to add or subtract an x-term.');
+
+/* ---------- arcade ---------- */
+function arcItem(){const s=R(-8,8),a=R(2,7),c=pick([0,0,1,-1,2,-2].filter(v=>v!==a)),b=R(-12,12),d=(a-c)*s+b;const E=EQ(S0(a,b),S0(c,d));
+  return{q:`Solve <b>${eqTxt(E)}</b>. Type x, or use the moves first.`,ans:s,setup:()=>PE.set(E),fix:v=>`Check: x = ${frac(v)} gives ${frac(a*v+b)} on the left and ${frac(c*v+d)} on the right.`,quick:`x = ${s}.`}}
+
+/* ---------- forge ---------- */
+let FG={a:2,b:3,c:1,d:7,spec:null,done:false};
+function forgeInit(){$('#fctl').innerHTML=['a','b','c','d'].map(k=>`<div class="step"><label>${k}</label><button data-f="${k}" data-d="-1" aria-label="Decrease ${k}">−</button><span id="f${k}"></span><button data-f="${k}" data-d="1" aria-label="Increase ${k}">+</button></div>`).join('');
+  $('#fctl').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;FG[b.dataset.f]=cl(FG[b.dataset.f]+ +b.dataset.d,-12,12);fDraw()});fNew()}
+function forgeOpen(){fDraw()}
+function fNew(){const t=pick(['sol','sol','neg','none','inf','half']);let sp;
+  if(t==='sol'){const s=R(2,9);sp={t,s,txt:`Build an equation with x on <b>both sides</b> whose solution is <b>x = ${s}</b>.`}}
+  else if(t==='neg'){const s=-R(1,6);sp={t,s,txt:`Build an equation with x on <b>both sides</b> whose solution is <b>x = ${s}</b>.`}}
+  else if(t==='half'){sp={t,s:.5,txt:'Build an equation with x on <b>both sides</b> whose solution is <b>x = 1/2</b>.'}}
+  else if(t==='none')sp={t,txt:'Build an equation with x on both sides that has <b>no solution</b>.'};
+  else sp={t,txt:'Build an equation with x on both sides that has <b>infinitely many solutions</b>, using different-looking sides is not required.'};
+  if(t==='inf')sp.txt='Build an equation with x on both sides that has <b>infinitely many solutions</b>.';
+  FG.spec=sp;FG.done=false;$('#fspec').innerHTML=sp.txt;$('#ffb').className='fb';fDraw()}
+function fDraw(){['a','b','c','d'].forEach(k=>$('#f'+k).textContent=FG[k]);const E=EQ(S0(FG.a,FG.b),S0(FG.c,FG.d));$('#feq').textContent=eqTxt(E);
+  $('#fread').innerHTML=`Subtract ${cf(FG.c,1)} from both sides: <b>${sideTxt(S0(FG.a-FG.c,FG.b))} = ${frac(FG.d)}</b>`}
+$('#fnew').onclick=fNew;
+$('#fsub').onclick=()=>{const{a,b,c,d}=FG,sp=FG.spec,f=$('#ffb');const no=m=>{bad();f.className='fb show no';f.innerHTML='<b>Not yet.</b> '+m};
+  if(a===0||c===0)return no('Put an x-term on both sides: a and c cannot be 0.');
+  if(sp.t==='none'){if(a!==c)return no(`The x-terms are different (${a}x and ${c}x), so there is exactly one solution. Make them match.`);if(b===d)return no('Both sides are identical, so every x works. Change one constant.')}
+  else if(sp.t==='inf'){if(a!==c||b!==d)return no(a!==c?'For every x to work, the x-terms must match.':'The x-terms match, but the constants do not, so there is no solution.')}
+  else{if(a===c)return no('The x-terms cancel, so there is no single solution. Make a and c different.');const s=(d-b)/(a-c);if(Math.abs(s-sp.s)>1e-9)return no(`Your equation solves to x = ${frac(s)}. Check: (d − b) ÷ (a − c) must equal ${frac(sp.s)}.`)}
+  good();forged(!FG.done);FG.done=true;f.className='fb show ok';f.innerHTML=`<b>Equation built! +40 XP</b> ${eqTxt(EQ(S0(a,b),S0(c,d)))}. Press New order for another.`};
+
+/* ---------- lab ---------- */
+const LE=mkEngine('l');
+const PRE=[['3x + 5 = 20',EQ(S0(3,5),S0(0,20))],['2(x + 3) = 14',EQ(S0(0,0,P(2,1,3)),S0(0,14))],['5x − 3 = 2x + 12',EQ(S0(5,-3),S0(2,12))],['−4(x − 2) = 2x − 10',EQ(S0(0,0,P(-4,1,-2)),S0(2,-10))],['(2/3)x + 1 = 7',EQ(S0(2/3,1),S0(0,7))],['6 − x = 2(x + 9)',EQ(S0(-1,6),S0(0,0,P(2,1,9)))],['2(x + 4) = 2x + 8',EQ(S0(0,0,P(2,1,4)),S0(2,8))],['3x + 5 = 3(x + 1)',EQ(S0(3,5),S0(0,0,P(3,1,1)))]];
+let labInit=false;
+function labOpen(){if(!labInit){labInit=true;$('#lpre').innerHTML=PRE.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('');$('#lpre').onchange=()=>{LE.set(PRE[+$('#lpre').value][1]);lsub()};LE.set(PRE[0][1])}lsub()}
+function lsub(){const x=num($('#lx').value),E=LE.st.start;if(isNaN(x)){$('#lsub').textContent='Type a number.';return}const l=evalS(E.L,x),r=evalS(E.R,x);
+  $('#lsub').innerHTML=`Original: ${eqTxt(E)}<br>Left side = <b>${frac(l)}</b>, right side = <b>${frac(r)}</b> → ${Math.abs(l-r)<1e-9?'<b style="color:var(--ok)">balanced ✓</b>':'<b style="color:var(--bad)">not balanced ✗</b>'}`}
+$('#lgo').onclick=lsub;$('#lx').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();lsub()}});
+
+
+/* ---------- save ---------- */
+let S={stars:{},xp:0,best:0,forged:0,badges:{},nohint:0,chests:{},labbed:0};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s)S=Object.assign(S,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const unlockAll=location.hash==='#unlock';
+const tot=()=>Object.values(S.stars).reduce((a,b)=>a+b,0);
+const rankOf=t=>RANKS.filter(r=>t>=r[0]).pop()[1];
+function stats(){const t=tot();$('#rank').textContent=rankOf(t);$('#stars').textContent=t+' / 36';$('#xp').textContent=S.xp;$('#fcount').textContent=S.forged;
+  const i=RANKS.findIndex(r=>r[1]===rankOf(t)),nx=RANKS[i+1],lo=RANKS[i][0];$('#xpfill').style.width=(nx?(t-lo)/(nx[0]-lo)*100:100)+'%';
+  $('#xpnext').textContent=nx?`${nx[0]-t} more star${nx[0]-t>1?'s':''} to ${nx[1]}`:'Top rank reached!';drawShelf()}
+/* ---------- badges ---------- */
+const BADGES=[['first','🎯','First Clear','Clear any level'],['flaw','💎','Flawless','3 stars on a level'],['nopeek','🙈','No Peeking','Clear 5 levels with no hints'],['sector','🏆','Sector Champ','3 stars on every level in a sector'],
+  ['boss','👑','Boss Beater','Clear a boss level'],['camp','🗺️','Campaign Complete','Clear all 12 levels'],['streak','🔥','On Fire','Arcade streak of 5'],['arc','⚡','Arcade 1,000','Score 1,000 in one run'],
+  ['forge','🔨','Forge Master','Build 3 orders in Forge'],['lab','🔬','Explorer','Visit the Lab'],['legend','🌟','Legend','Earn all 36 stars']];
+function drawShelf(){const n=BADGES.filter(b=>S.badges[b[0]]).length;$('#bcount').textContent=`${n} of ${BADGES.length}`;
+  $('#shelf').innerHTML=BADGES.map(([k,i,t,d])=>`<div class="bdg ${S.badges[k]?'on':'off'}" title="${d}"><i aria-hidden="true">${i}</i><div><b>${t}</b><span>${d}</span></div></div>`).join('')}
+function award(k){if(S.badges[k])return;const b=BADGES.find(x=>x[0]===k);S.badges[k]=1;S.xp+=25;save();
+  const t=document.createElement('div');t.className='toast';t.innerHTML=`<i aria-hidden="true">${b[1]}</i><div><b>Badge: ${b[2]}</b><small>${b[3]} · +25 XP</small></div>`;$('#toasts').appendChild(t);
+  tone(523,.12);tone(659,.12,.1);tone(784,.12,.2);tone(1047,.3,.3);setTimeout(()=>t.remove(),4200);stats()}
+function forged(first){if(first){S.forged++;S.xp+=40;save();stats();if(S.forged>=3)award('forge')}confetti(60)}
+/* ---------- effects ---------- */
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function confetti(n=140){if(calm)return;const c=document.createElement('canvas');c.className='cf';c.width=innerWidth;c.height=innerHeight;document.body.appendChild(c);const x=c.getContext('2d');
+  const cols=['#f5b400','#e8336a','#2f6fd6','#0b8a5a','#7a3e9d','#ff8a4c'],P=Array.from({length:n},()=>({x:innerWidth/2+(Math.random()-.5)*200,y:innerHeight*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,r:Math.random()*6+4,c:pick(cols),a:Math.random()*6}));let f=0;
+  (function step(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.a+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});if(++f<110)requestAnimationFrame(step);else c.remove()})()}
+function shake(el){if(calm||!el)return;el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}
+function popAt(el,txt){if(calm||!el)return;const r=el.getBoundingClientRect(),d=document.createElement('div');d.className='pop';d.textContent=txt;d.style.left=(r.left+r.width/2-30)+'px';d.style.top=(r.top-10)+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),1000)}
+
+/* ---------- sound ---------- */
+let snd=true,AC;
+function tone(f,d,dl=0){if(!snd)return;try{AC=AC||new AudioContext();const t=AC.currentTime+dl,o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.13,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}}
+const good=()=>{tone(660,.12);tone(990,.2,.1)},bad=()=>tone(170,.28);
+$('#snd').onclick=()=>{snd=!snd;$('#snd').setAttribute('aria-pressed',snd);$('#snd').textContent='Sound '+(snd?'on':'off')};
+
+/* ---------- play ---------- */
+let PS=null;const pfb=$('#pfb');
+function startPlay(it,extra){PS=Object.assign({miss:0,hints:0,hi:0,done:false,pick:null},extra||{},{it});
+  const inp=it.inp||'num';$('#ptip').innerHTML=`<div class="q">${it.q}</div>`+(it.note?`<div style="margin-top:6px;color:var(--mut);font-size:15px">${it.note}</div>`:'');
+  $('#pans').hidden=inp!=='num';$('#av').value='';$('#avn').value='';$('#avd').value='';$('#aunit').textContent=it.unit||'';fracMode(false);$('#afb').hidden=!it.frac;$('#av').placeholder=it.frac?'2/3 or 0.5':'';
+  const cards=$('#pcards');cards.hidden=inp!=='choice';
+  if(inp==='choice'){PS.order=it.keep?it.opts.map((_,i)=>i):shuffle(it.opts.map((_,i)=>i));cards.innerHTML=PS.order.map(i=>`<button data-i="${i}" aria-pressed="false">${it.opts[i]}</button>`).join('')}
+  $('#hint').hidden=!!PS.arc;pfb.className='fb';
+  if(it.setup)it.setup();
+  if(inp==='num'&&PS.arc)setTimeout(()=>$('#av').focus(),30)}
+$('#pcards').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b||PS.done)return;PS.pick=+b.dataset.i;$$('#pcards button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(PS.arc)$('#lock').click()});
+function judge(it,v){if(it.check)return it.check(v);
+  if((it.inp||'num')==='choice')return v===it.ok?null:(it.fix?it.fix(v):'Not that one. Look again.');
+  return near(v,it.ans,it.tol||1e-6)?null:(it.fix?it.fix(v):'Not yet. Check your work.')}
+$('#lock').onclick=()=>{const P=PS;if(!P||P.done)return;const it=P.it,inp=it.inp||'num';let v,msg=null;
+  if(inp==='num'){if(!$('#afr').hidden){const n=num($('#avn').value),d=num($('#avd').value);v=n/d;if(isNaN(n)||isNaN(d)||d===0)msg='Type a number.'}else{v=num($('#av').value);if(isNaN(v))msg='Type a number.'}}
+  else if(inp==='choice'){v=P.pick;if(v==null)msg='Choose an answer first.'}
+  if(!msg)msg=judge(it,v);
+  if(msg){if(msg!=='Type a number.'&&msg!=='Choose an answer first.'){P.miss++;bad();shake($('#vPlay .duo'));if(P.arc)arcMiss()}pfb.className='fb show no';pfb.innerHTML='<b>Not yet.</b> '+msg;return}
+  P.done=true;good();if(it.onSolve)it.onSolve();P.arc?arcWin():campWin()};
+['#av','#avn','#avd'].forEach(s=>$(s).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#lock').click()}}));
+function fracMode(on){$('#afr').hidden=!on;$('#av').hidden=on;$('#afb').textContent=on?'Type a decimal':'Type a fraction';if(on)setTimeout(()=>$('#avn').focus(),20)}
+$('#afb').onclick=()=>fracMode($('#afr').hidden);
+$('#hint').onclick=()=>{const it=PS.it,h=it.hints||['Read the problem again and use the board.'];const i=Math.min(PS.hi,h.length-1);PS.hi++;PS.hints++;if(it.onHint)it.onHint(i);pfb.className='fb show hint';pfb.innerHTML=`<b>Hint ${i+1}:</b> ${h[i]}`};
+
+/* ---------- campaign ---------- */
+function drawMap(){$('#map').innerHTML=SECT.map(([t,d],si)=>{const ss=[0,1,2].reduce((a,j)=>a+(S.stars[si*3+j]||0),0);return`<div class="sec"><h2>${t}<span class="prog">★ ${ss}/9 ${S.chests[si]?'· 🎁 bonus claimed':'· 🎁 clear all 3 for +100 XP'}</span></h2><p>${d}</p><div class="lvls">${LV.slice(si*3,si*3+3).map((L0,j)=>{const i=si*3+j,st=S.stars[i]||0,open=unlockAll||i===0||(S.stars[i-1]||0)>0;
+  return`<button class="lv${j===2?' boss':''}" data-i="${i}" ${open?'':'disabled'}><span class="n">Level ${i+1}${j===2?' · <span class="bt">👑 Boss</span>':''}${open?'':' · 🔒'}</span><span class="t">${L0.n}</span><span class="s">${'★'.repeat(st)}<i>${'★'.repeat(3-st)}</i></span></button>`}).join('')}</div></div>`}).join('')}
+$('#map').addEventListener('click',e=>{const b=e.target.closest('.lv');if(b&&!b.disabled)openLevel(+b.dataset.i)});
+function openLevel(i){const L0=LV[i];view('vPlay');$('#back').textContent='← Map';$('#arcbar').classList.remove('on');$('#ptag').textContent=`Level ${i+1} · ${SECT[Math.floor(i/3)][0]}`;$('#pname').textContent=L0.n;startPlay(L0,{lvl:i})}
+function campWin(){const i=PS.lvl,boss=i%3===2,st=1+(PS.miss===0)+(PS.hints===0),old=S.stars[i]||0,r0=rankOf(tot());let gain=Math.max(0,st-old)*50*(boss?2:1);S.stars[i]=Math.max(old,st);
+  const si=Math.floor(i/3);let chest='';if(!S.chests[si]&&[0,1,2].every(j=>S.stars[si*3+j])){S.chests[si]=1;gain+=100;chest=`<div class="rankup">🎁 Sector cleared! +100 XP bonus</div>`}
+  S.xp+=gain;if(!PS.hints)S.nohint++;save();const r1=rankOf(tot());stats();drawMap();
+  award('first');if(st===3)award('flaw');if(S.nohint>=5)award('nopeek');if(boss)award('boss');if([0,1,2,3].some(k=>[0,1,2].every(j=>S.stars[k*3+j]===3)))award('sector');if(LV.every((_,k)=>S.stars[k]))award('camp');if(tot()>=36)award('legend');
+  const up=r1!==r0?`<div class="rankup">⬆️ Rank up! You are now a <b>${r1}</b>.</div>`:'';confetti(up||chest?220:st===3?140:70);
+  overlay(`<h2>${boss?'👑 Boss beaten!':WIN}</h2><div class="big">${'★'.repeat(st)}<i>${'★'.repeat(3-st)}</i></div><p>${PS.miss?'Solved with '+PS.miss+' miss'+(PS.miss>1?'es':''):'First try'}${PS.hints?' · '+PS.hints+' hint'+(PS.hints>1?'s':''):''}${gain?' · +'+gain+' XP'+(boss&&gain?' (boss ×2)':''):''}</p>${up}${chest}${PS.it.why?`<div class="sum">${PS.it.why}</div>`:''}
+  <div class="acts"><button class="btn" data-o="again">Replay</button><button class="btn" data-o="map">Map</button>${i<11?'<button class="btn go" data-o="next">Next level</button>':''}</div>`)}
+
+/* ---------- arcade ---------- */
+let AS=null;
+function arcIntro(){overlay(`<h2>Arcade</h2><p>90 seconds. ${ARC_RULES}<br>Each one is worth 100 points plus 50 for every answer in your streak. A wrong answer costs 5 seconds.</p><p>Best score: <b>${S.best}</b></p><div class="acts"><button class="btn" data-o="map">Not now</button><button class="btn go" data-o="arcgo">Start</button></div>`)}
+function arcStart(){if(calm){arcGo();return}let n=3;ov.hidden=false;$('#ovc').style.background='transparent';$('#ovc').style.boxShadow='none';const tick=()=>{$('#ovc').innerHTML=`<div class="cd">${n||'Go!'}</div>`;tone(n?440:880,.15);if(n--<1)setTimeout(()=>{ov.hidden=true;$('#ovc').style.background='';$('#ovc').style.boxShadow='';arcGo()},500);else setTimeout(tick,700)};tick()}
+function arcGo(){clearInterval(AS&&AS.iv);AS={score:0,streak:0,n:0,end:Date.now()+90000};view('vPlay');$('#back').textContent='End run';$('#arcbar').classList.add('on');$('#ptag').textContent='Arcade';arcNext();
+  AS.iv=setInterval(()=>{const t=Math.max(0,Math.ceil((AS.end-Date.now())/1000));$('#atime').textContent=t;$('#atime').parentElement.classList.toggle('hurry',t<=10);if(t<=0)arcEnd()},200);arcHud()}
+function arcNext(){AS.n++;$('#pname').textContent=ARC_NAME+' '+AS.n;startPlay(arcItem(),{arc:true})}
+function arcHud(){$('#ascore').textContent=AS.score;$('#astreak').textContent=(AS.streak>=3?'🔥 ':'')+'×'+(AS.streak+1);$('#astreak').parentElement.classList.toggle('hot',AS.streak>=3)}
+function arcWin(){const pts=100+50*AS.streak;AS.score+=pts;AS.streak++;arcHud();popAt($('#ascore'),'+'+pts);if(AS.streak>=5)award('streak');if(AS.score>=1000)award('arc');if(AS.streak===5||AS.streak===10)confetti(50);pfb.className='fb show ok';pfb.innerHTML='<b>Correct!</b> '+(PS.it.quick||'')+' Next…';setTimeout(()=>{if(AS&&Date.now()<AS.end)arcNext()},900)}
+function arcMiss(){AS.streak=0;AS.end-=5000;arcHud()}
+function arcEnd(){if(!AS)return;clearInterval(AS.iv);const sc=AS.score,nb=sc>S.best,gain=Math.floor(sc/20);if(nb)S.best=sc;S.xp+=gain;save();stats();AS=null;
+  if(nb&&sc)confetti(160);overlay(`<h2>${nb&&sc?'🏅 New record!':'Time!'}</h2><div class="big" style="letter-spacing:0">${sc}</div><p>${nb?'New best score!':'Best: '+S.best} · +${gain} XP</p><div class="acts"><button class="btn" data-o="map">Map</button><button class="btn go" data-o="arcgo">Play again</button></div>`)}
+
+/* ---------- navigation ---------- */
+const VIEWS=['vMap','vPlay','vForge','vLab'];
+function view(v){VIEWS.forEach(x=>$('#'+x).hidden=x!==v);window.scrollTo({top:0})}
+function tabSel(v){$$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.v===v))}
+$$('.tab').forEach(t=>t.onclick=()=>{if(AS){clearInterval(AS.iv);AS=null}const v=t.dataset.v;tabSel(v);
+  if(v==='map'){drawMap();view('vMap')}else if(v==='forge'){view('vForge');forgeOpen()}else if(v==='lab'){view('vLab');labOpen();award('lab')}else{view('vMap');arcIntro()}});
+$('#back').onclick=()=>{if(AS){arcEnd();return}tabSel('map');drawMap();view('vMap')};
+const ov=$('#ov');function overlay(h){$('#ovc').innerHTML=h;ov.hidden=false;const b=ov.querySelector('.btn.go')||ov.querySelector('.btn');if(b)b.focus()}
+ov.addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;ov.hidden=true;const o=b.dataset.o;
+  if(o==='next')openLevel(PS.lvl+1);else if(o==='again')openLevel(PS.lvl);else if(o==='arcgo'){tabSel('arc');arcStart()}else{tabSel('map');drawMap();view('vMap')}});
+$('#rs').onclick=()=>{S={stars:{},xp:0,best:0,forged:0,badges:{},nohint:0,chests:{},labbed:0};save();stats();drawMap()};
+stats();drawMap();forgeInit();
+
+}
+</script>
+</body>
+</html>
